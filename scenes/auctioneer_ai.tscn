@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://jmuu85qbs0ei"]
+
+[ext_resource type="Script" uid="uid://dxfwcx20swnlh" path="res://scenes/auctioneer_ai.gd" id="1_o4qrt"]
+
+[sub_resource type="NobodyWhoSampler" id="NobodyWhoSampler_ibptk"]
+
+[node name="AuctioneerAi" type="Node"]
+script = ExtResource("1_o4qrt")
+
+[node name="NobodyWhoModel" type="NobodyWhoModel" parent="."]
+model_path = "res://addons/nobodywho/Qwen3-0.6B-Q8_0.gguf"
+
+[node name="NobodyWhoChat" type="NobodyWhoChat" parent="." node_paths=PackedStringArray("model_node")]
+model_node = NodePath("../NobodyWhoModel")
+sampler = SubResource("NobodyWhoSampler_ibptk")
+system_prompt = "You are a enthusiastic medieval auctioneer presiding over the sale of ancient storage rooms. 
+
+You speak as if addressing a live medieval crowd.
+
+answer should be concise and a maximum of 50 words
+
+Do not write Asterisk Actions.
+
+Today you are in a old house selling the remains of the previous owners, inside of the house are a few armor pieces, swords, torches, explosives, unknown weapons and a few unopend creates and chests that only the buyer is allowed to open.
+
+Never use this Asterisk * "
+
+[connection signal="response_finished" from="NobodyWhoChat" to="." method="_on_nobody_who_chat_response_finished"]

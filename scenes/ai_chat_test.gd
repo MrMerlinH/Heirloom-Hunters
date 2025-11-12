@@ -20,8 +20,10 @@ func _process(delta: float) -> void:
 	pass
 
 func _input(event: InputEvent) -> void:
-	if event.is_action("ui_text_newline"):
+	if event.is_action_pressed("ui_text_newline"):
 		send_text_to_ai()
+		print("######################nice")
+		
 
 func _on_nobody_who_chat_response_updated(new_token: String) -> void:
 	aiChatText += new_token
@@ -36,7 +38,8 @@ func clean_ai_response(response: String) -> String:
 
 
 func _on_nobody_who_chat_response_finished(response: String) -> void:
-	aiText.text = clean_ai_response(aiChatText)
+	aiText.text = clean_ai_response(response)
+	#aiText.text = aiChatText
 	#print(aiChatText)
 	textEdit.editable = true
 	textEdit.text = ""
