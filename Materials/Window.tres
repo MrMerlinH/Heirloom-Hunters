@@ -1,6 +1,0 @@
-[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://dl80tu76c8n77"]
-
-[ext_resource type="Texture2D" uid="uid://b7q3sjwvfw7la" path="res://Textures/T_WindowGradient.png" id="1_qaloc"]
-
-[resource]
-albedo_texture = ExtResource("1_qaloc")
