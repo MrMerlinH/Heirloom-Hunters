@@ -59,3 +59,7 @@ func _ready() -> void:
 		pass
 	
 	pass
+
+func initalize(startingPos):
+	#self.position = startingPos
+	pass
