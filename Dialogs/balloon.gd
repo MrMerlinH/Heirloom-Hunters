@@ -175,3 +175,11 @@ func _on_responses_menu_response_selected(response: DialogueResponse) -> void:
 
 
 #endregion
+
+
+func _on_dialogue_label_spoke(letter: String, letter_index: int, speed: float) -> void:
+	print("WHAT THE HELLY")
+	if not letter in [".", " ", ","]:
+		$TalkSound.pitch_scale = randf_range(1.1, 1.5)
+		$TalkSound.play()
+	pass # Replace with function body.
