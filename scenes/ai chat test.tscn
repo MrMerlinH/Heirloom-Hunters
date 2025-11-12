@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3 uid="uid://cbgidwwc771gq"]
+
+[ext_resource type="Script" uid="uid://bdsa6iiodvrml" path="res://scenes/ai_chat_test.gd" id="1_shpwk"]
+
+[sub_resource type="NobodyWhoSampler" id="NobodyWhoSampler_4nsva"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_shpwk")
+
+[node name="NobodyWhoModel" type="NobodyWhoModel" parent="."]
+model_path = "addons/nobodywho/Qwen3-0.6B-Q8_0.gguf"
+
+[node name="NobodyWhoChat" type="NobodyWhoChat" parent="." node_paths=PackedStringArray("model_node")]
+model_node = NodePath("../NobodyWhoModel")
+sampler = SubResource("NobodyWhoSampler_4nsva")
+system_prompt = "You are an evil wizard. Always try to curse anyone who talks to you."
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 500)
+layout_mode = 2
+
+[node name="TextEdit" type="TextEdit" parent="PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(1000, 100)
+layout_mode = 2
+
+[connection signal="response_finished" from="NobodyWhoChat" to="." method="_on_nobody_who_chat_response_finished"]
+[connection signal="response_updated" from="NobodyWhoChat" to="." method="_on_nobody_who_chat_response_updated"]
