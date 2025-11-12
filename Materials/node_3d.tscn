@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://d0obi15awk4ts"]
+
+[ext_resource type="PackedScene" uid="uid://bbx3gs2wk2uuf" path="res://Assets/Wall_UnevenBrick_Door_Round.gltf" id="1_r4hpc"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Wall_UnevenBrick_Door_Round2" parent="." instance=ExtResource("1_r4hpc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18764293, 0, 0.22205973)
