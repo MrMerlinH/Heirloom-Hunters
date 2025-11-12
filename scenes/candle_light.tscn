@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://bk2pl0owg5req"]
+
+[ext_resource type="Script" uid="uid://o5cp543mw7yh" path="res://scenes/fire_light.gd" id="1_5ckc8"]
+[ext_resource type="Shader" uid="uid://b578gfvvcefhr" path="res://Materials/itemGlow.gdshader" id="2_5bag5"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_17ddm"]
+noise_type = 0
+frequency = 0.0631
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_t7qha"]
+noise = SubResource("FastNoiseLite_17ddm")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t7qha"]
+render_priority = 0
+shader = ExtResource("2_5bag5")
+shader_parameter/flame_height = 1.8
+shader_parameter/taper_factor = 1.0
+shader_parameter/deviation = Vector3(0, 0, 0)
+shader_parameter/turbulence_speed = 3.0
+shader_parameter/turbulence_force = 2.0
+shader_parameter/inner_color = Color(1, 1, 1, 1)
+shader_parameter/outer_color = Color(1, 0.75, 0, 1)
+shader_parameter/bottom_color = Color(0, 0.1, 1, 1)
+shader_parameter/emission = 5.0
+shader_parameter/max_alpha = 0.4
+shader_parameter/border_width = 0.75
+shader_parameter/bottom_color_fade_y_end = 0.2
+shader_parameter/bottom_color_fade_y_start = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_nwkrx"]
+
+[node name="OmniLight3D" type="OmniLight3D"]
+light_color = Color(0.9999997, 0.79628474, 0.71471673, 1)
+shadow_enabled = true
+script = ExtResource("1_5ckc8")
+noise = SubResource("NoiseTexture3D_t7qha")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.06541238, 0, 0, 0, 0.09751131, 0, 0, 0, 0.06349502, 0, 0.013566136, 0)
+material_override = SubResource("ShaderMaterial_t7qha")
+mesh = SubResource("SphereMesh_nwkrx")
