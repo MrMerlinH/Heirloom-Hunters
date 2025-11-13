@@ -10,6 +10,8 @@ func _process(delta):
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "flyIn":
 		$"../test 3d scene".talkNPC()
+	if anim_name == "talk in room":
+		self.visible = false
 	pass # Replace with function body.
 
 

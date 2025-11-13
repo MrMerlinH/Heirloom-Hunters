@@ -1,6 +1,6 @@
-[gd_scene load_steps=94 format=3 uid="uid://b0m80ck4lvg4c"]
+[gd_scene load_steps=96 format=3 uid="uid://b0m80ck4lvg4c"]
 
-[ext_resource type="Shader" path="res://Materials/skyShader.gdshader" id="1_aj7ea"]
+[ext_resource type="Shader" uid="uid://bvbxc35fdeaf0" path="res://Materials/skyShader.gdshader" id="1_aj7ea"]
 [ext_resource type="PackedScene" uid="uid://x8x6vnpwdhb1" path="res://scenes/main_menu.tscn" id="1_fjhts"]
 [ext_resource type="Script" uid="uid://ch8pe07swybud" path="res://scenes/GameManager.gd" id="1_ogwdy"]
 [ext_resource type="PackedScene" uid="uid://b637gutwwumjn" path="res://Assets/Buildings/Wall_Plaster_Straight_Base.gltf" id="2_1enmr"]
@@ -29,7 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://cas3ufhycvtc6" path="res://Assets/Buildings/Prop_Vine5.gltf" id="25_7txqa"]
 [ext_resource type="PackedScene" uid="uid://j1idq2vi4x6" path="res://Assets/Interior/CandleStick_Triple.gltf" id="26_17ddm"]
 [ext_resource type="PackedScene" uid="uid://dcmhs7sxckpai" path="res://Assets/Buildings/Prop_Crate.gltf" id="26_xg6iw"]
-[ext_resource type="PackedScene" path="res://scenes/candle_light.tscn" id="27_nwkrx"]
+[ext_resource type="PackedScene" uid="uid://bk2pl0owg5req" path="res://scenes/candle_light.tscn" id="27_nwkrx"]
 [ext_resource type="PackedScene" uid="uid://dbgo6u24uc4rx" path="res://Assets/Interior/Nightstand_Shelf.gltf" id="27_t7qha"]
 [ext_resource type="PackedScene" uid="uid://drk12227d8i8o" path="res://Assets/Interior/Book_7.gltf" id="28_nwkrx"]
 [ext_resource type="PackedScene" uid="uid://de6xh82r23is5" path="res://Assets/Interior/Book_5.gltf" id="29_hn078"]
@@ -77,10 +77,11 @@
 [ext_resource type="PackedScene" uid="uid://bwq4427vysgst" path="res://Assets/Nature/TwistedTree_5.gltf" id="73_txu0y"]
 [ext_resource type="PackedScene" uid="uid://cql0w3uodmy7g" path="res://Assets/Nature/TwistedTree_4.gltf" id="74_n3w1x"]
 [ext_resource type="PackedScene" uid="uid://db15kqgo8db6m" path="res://Assets/Nature/TwistedTree_3.gltf" id="75_8chjt"]
+[ext_resource type="Script" uid="uid://cal60m151sx2q" path="res://scenes/item_manager.gd" id="76_fjhts"]
 [ext_resource type="PackedScene" uid="uid://dtkv6s2ey5du2" path="res://Assets/npcs/rich_citizzens_11.tscn" id="78_dbi5f"]
+[ext_resource type="Script" uid="uid://c78tl4ukh1uma" path="res://scenes/camera_3d.gd" id="79_8chjt"]
 [ext_resource type="Script" uid="uid://cfv3d0sdhwbht" path="res://Assets/npcs/rich_citizzens_11.gd" id="79_dbi5f"]
 [ext_resource type="PackedScene" uid="uid://8arwwjavu4lm" path="res://scenes/test_3d_scene.tscn" id="80_txu0y"]
-[ext_resource type="Script" uid="uid://cal60m151sx2q" path="res://scenes/item_manager.gd" id="76_fjhts"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_d7w74"]
 shader = ExtResource("1_aj7ea")
@@ -128,46 +129,6 @@ adjustment_saturation = 1.25
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_1enmr"]
 
 [sub_resource type="Compositor" id="Compositor_aj7ea"]
-
-[sub_resource type="Animation" id="Animation_t1okt"]
-resource_name = "fly_in"
-length = 6.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Building/Door_4_Flat2:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 6),
-"transitions": PackedFloat32Array(0.20306297, 0.9012553),
-"update": 0,
-"values": [Vector3(0, -3.1415925, 0), Vector3(0, -0.6702064, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Camera3D:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 2.1633332, 3.6, 5.1),
-"transitions": PackedFloat32Array(3.4822025, 1, 3.0314324, 1),
-"update": 0,
-"values": [Vector3(1.7244701, 2.0182824, -5.391945), Vector3(0.9046469, 1.9722185, -1.4428787), Vector3(1.2915249, 1.6945689, 1.2992554), Vector3(1.5099525, 1.9228363, 1.2608566)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Camera3D:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 2.1633332, 3.6, 5.1),
-"transitions": PackedFloat32Array(1, 3.8637455, 3.0314324, 2.7320814),
-"update": 0,
-"values": [Vector3(0.0052359877, -3.2847097, 0), Vector3(-0.09956044, -3.102092, 0), Vector3(0.0052359877, -2.9373891, 0), Vector3(-0.19547687, -3.8397243, 0)]
-}
 
 [sub_resource type="Animation" id="Animation_fjhts"]
 length = 0.001
@@ -254,37 +215,6 @@ _data = {
 &"fly_in": SubResource("Animation_t1okt")
 }
 
-[sub_resource type="Animation" id="Animation_txu0y"]
-resource_name = "upDown"
-
-[sub_resource type="Animation" id="Animation_n3w1x"]
-resource_name = "flyIn"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(2.0214942, -2.2259698, 3.0524123), Vector3(0.8614192, 0.30123615, 2.066141)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:talk")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.5),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-
 [sub_resource type="Animation" id="Animation_8chjt"]
 length = 0.001
 tracks/0/type = "value"
@@ -324,6 +254,34 @@ tracks/2/keys = {
 "values": [Vector3(0, 2.857104, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_n3w1x"]
+resource_name = "flyIn"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(2.0214942, -2.2259698, 3.0524123), Vector3(0.8614192, 0.30123615, 2.066141)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:talk")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
 [sub_resource type="Animation" id="Animation_dbi5f"]
 resource_name = "talk in rooom"
 length = 0.5
@@ -353,6 +311,9 @@ tracks/1/keys = {
 "values": [Vector3(0, 2.857104, 0), Vector3(-0.12217305, 2.612758, -0.97912973), Vector3(0, 2.857104, 0), Vector3(0, 2.612758, 0.36128315)]
 }
 
+[sub_resource type="Animation" id="Animation_txu0y"]
+resource_name = "upDown"
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ri5eq"]
 _data = {
 &"RESET": SubResource("Animation_8chjt"),
@@ -367,6 +328,7 @@ script = ExtResource("1_ogwdy")
 [node name="Node3D" type="Node3D" parent="."]
 
 [node name="MainMenu" parent="." instance=ExtResource("1_fjhts")]
+mouse_filter = 2
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_q712h")
@@ -667,7 +629,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1285093, 0, 4.7637186)
 transform = Transform3D(0.7639425, 0, 0.64528435, 0, 1, 0, -0.64528435, 0, 0.7639425, -1.1135638, 0, 3.161955)
 
 [node name="Shelf_Arch2" parent="Building" instance=ExtResource("32_nobkl")]
-transform = Transform3D(-0.19811927, 0, -0.98017794, 0, 1, 0, 0.98017794, 0, -0.19811927, 3.7118523, 0, 1.2758864)
+transform = Transform3D(-0.19811927, 0, -0.98017794, 0, 1, 0, 0.98017794, 0, -0.19811927, 3.6362731, 0, 1.6498073)
 
 [node name="Building2" type="Marker3D" parent="."]
 transform = Transform3D(0.70515406, 0, 0.70905405, 0, 1, 0, -0.70905405, 0, 0.70515406, -21.392868, 0, 7.0549874)
@@ -1263,7 +1225,7 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.4
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.4563718, 1.5376513, 7.6248064)
 
 [node name="BookStand2" parent="Interior" instance=ExtResource("38_ogwdy")]
-transform = Transform3D(0.46148536, 0, -0.8871478, 0, 1, 0, 0.8871478, 0, 0.46148536, 3.4816537, 0, 6.5049624)
+transform = Transform3D(-0.38463372, 0, -0.92306924, 0, 1, 0, 0.92306924, 0, -0.38463372, 3.4816537, 0, 6.5049624)
 
 [node name="Bottle_12" parent="Interior" instance=ExtResource("39_dbi5f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5625262, 1.0448476, 6.6936502)
@@ -1305,10 +1267,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57996887, 0, 7.4874473)
 transform = Transform3D(-0.8660254, 0.48827812, 0.10763191, -0.5000001, -0.8457222, -0.18642387, 3.4955299e-09, -0.21526377, 0.97655594, -1.5514512, 0.68644327, 7.7797413)
 
 [node name="Mug2" parent="Interior" instance=ExtResource("52_0g0dp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8193552, 0.88803196, 3.3468156)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.186578, 0.88803196, 3.7705073)
 
 [node name="FarmCrate_Empty2" parent="Interior" instance=ExtResource("53_vo4w2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9607086, 0.9201261, 2.6284678)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6165228, 0.9201261, 3.2557669)
 
 [node name="Chalice2" parent="Interior" instance=ExtResource("54_ww8gf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56041837, 0.99520415, 6.8711257)
@@ -1332,22 +1294,22 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.7
 transform = Transform3D(-0.13173738, 0, -0.99128467, 0, 1, 0, 0.99128467, 0, -0.13173738, -3.573592, 2.5962036, 1.4926522)
 
 [node name="Bag2" parent="Interior" instance=ExtResource("61_ckm31")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0660675, 0.8572433, 3.5351005)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.02724, -0.006472528, 5.1428404)
 
 [node name="Anvil2" parent="Interior" instance=ExtResource("62_v1mc3")]
 transform = Transform3D(0.5743911, 0, -0.81858104, 0, 1, 0, 0.81858104, 0, 0.5743911, -3.5042894, -0.025926769, 4.509626)
 
 [node name="Peg_Rack2" parent="Interior" instance=ExtResource("63_cfd6f")]
-transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 3.9761157, 1.7763891, 1.0484788)
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 3.9761155, 1.7763891, 5.5560026)
 
 [node name="Potion_42" parent="Interior" instance=ExtResource("64_wg618")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2048392, 0.9096098, 2.973444)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9507012, 0.9096098, 3.2549422)
 
 [node name="Pouch_Large3" parent="Interior" instance=ExtResource("50_26dq5")]
 transform = Transform3D(0.6883166, 0, -0.7254104, 0, 1, 0, 0.7254104, 0, 0.6883166, 3.3809822, 0.19868511, 1.3070257)
 
 [node name="Shelf_Small_Bottles2" parent="Interior" instance=ExtResource("65_nor60")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0584505, 0, 0.031652212)
+transform = Transform3D(-0.9941246, 0, -0.10824224, 0, 1, 0, 0.10824224, 0, -0.9941246, -0.16711785, 0, 6.309105)
 
 [node name="Candle_22" parent="Interior" instance=ExtResource("66_sifd5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0468118, 0.8219538, 3.2190373)
@@ -2448,25 +2410,25 @@ transform = Transform3D(0.9239597, 0, 0.38248998, 0, 1, 0, -0.38248998, 0, 0.923
 transform = Transform3D(0.9239597, 0, 0.38248998, 0, 1, 0, -0.38248998, 0, 0.9239597, -3.5964544, 0.4258089, 2.8462238)
 
 [node name="SpawnPoint5" type="Marker3D" parent="ItemManager"]
-transform = Transform3D(0.9239597, 0, 0.38248998, 0, 1, 0, -0.38248998, 0, 0.9239597, 3.1794834, 0.2603231, 0.4917351)
+transform = Transform3D(0.9239597, 0, 0.38248998, 0, 1, 0, -0.38248998, 0, 0.9239597, -0.07956517, 0.2603231, 6.590098)
 
 [node name="SpawnPoint6" type="Marker3D" parent="ItemManager"]
-transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, 3.7081091, 1.4902959, 1.2075353)
+transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, 3.9305823, 1.4902959, 5.678473)
 
 [node name="SpawnPoint7" type="Marker3D" parent="ItemManager"]
 transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, 2.889078, 0.41150188, 6.07991)
 
 [node name="SpawnPoint8" type="Marker3D" parent="ItemManager"]
-transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, 3.6583414, 0, 7.7138195)
+transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, 3.657925, 0.40197456, 7.400715)
 
 [node name="SpawnPoint9" type="Marker3D" parent="ItemManager"]
 transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, 3.2936087, 0, 3.4419546)
 
 [node name="SpawnPoint10" type="Marker3D" parent="ItemManager"]
-transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, -1.2480974, 0, 3.7749739)
+transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, -1.1721282, 0.05638337, 3.809531)
 
 [node name="SpawnPoint11" type="Marker3D" parent="ItemManager"]
-transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, 1.8475416, 0, 7.5436816)
+transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, 1.634852, 0.21859792, 7.4896626)
 
 [node name="SpawnPoint12" type="Marker3D" parent="ItemManager"]
 transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, 1.2792628, 0.096084744, 4.6405387)
@@ -2481,22 +2443,24 @@ transform = Transform3D(-0.9364275, 0, -0.3508613, 0, 1, 0, 0.3508613, 0, -0.936
 transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, -3.557594, 0, 1.6863221)
 
 [node name="SpawnPoint16" type="Marker3D" parent="ItemManager"]
-transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, -1.7456573, 0.7991655, 1.1586294)
+transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, -1.7456573, 0.52689993, 1.1586294)
 
 [node name="SpawnPoint17" type="Marker3D" parent="ItemManager"]
 transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, -3.7207236, 0, 4.7397676)
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(-0.93044376, 0.027446585, 0.36540514, 0, 0.9971909, -0.07490171, -0.36643457, -0.06969185, -0.9278298, 1.6401367, 2.1645374, -5.1356506)
+transform = Transform3D(-0.93044376, 0.027446583, 0.36540508, 0, 0.99719083, -0.07490169, -0.36643457, -0.069691844, -0.9278297, 1.6401367, 2.1645374, -5.1356506)
+current = true
+script = ExtResource("79_8chjt")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_ql6h6")
 }
-autoplay = "fly_in"
 
 [node name="rich_citizzens_1" parent="." instance=ExtResource("78_dbi5f")]
 transform = Transform3D(-0.95980525, 0, 0.28066662, 0, 1, 0, -0.28066662, 0, -0.95980525, 2.0214942, -2.2259698, 3.0524123)
+visible = false
 script = ExtResource("79_dbi5f")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="rich_citizzens_1"]
@@ -2505,7 +2469,9 @@ libraries = {
 }
 
 [node name="test 3d scene" parent="." instance=ExtResource("80_txu0y")]
+visible = false
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="FlyInDoorAnimationFinished"]
+[connection signal="animation_finished" from="AnimationPlayer" to="Camera3D" method="_on_animation_player_animation_finished"]
 [connection signal="animation_finished" from="rich_citizzens_1/AnimationPlayer" to="rich_citizzens_1" method="_on_animation_player_animation_finished"]
 [connection signal="ClosedChatbox" from="test 3d scene" to="rich_citizzens_1" method="_on_test_3d_scene_closed_chatbox"]
