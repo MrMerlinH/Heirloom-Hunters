@@ -1,6 +1,6 @@
 [gd_scene load_steps=91 format=3 uid="uid://b0m80ck4lvg4c"]
 
-[ext_resource type="Shader" uid="uid://bvbxc35fdeaf0" path="res://Materials/skyShader.gdshader" id="1_aj7ea"]
+[ext_resource type="Shader" path="res://Materials/skyShader.gdshader" id="1_aj7ea"]
 [ext_resource type="PackedScene" uid="uid://x8x6vnpwdhb1" path="res://scenes/main_menu.tscn" id="1_fjhts"]
 [ext_resource type="Script" uid="uid://ch8pe07swybud" path="res://scenes/GameManager.gd" id="1_ogwdy"]
 [ext_resource type="PackedScene" uid="uid://b637gutwwumjn" path="res://Assets/Buildings/Wall_Plaster_Straight_Base.gltf" id="2_1enmr"]
@@ -29,7 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://cas3ufhycvtc6" path="res://Assets/Buildings/Prop_Vine5.gltf" id="25_7txqa"]
 [ext_resource type="PackedScene" uid="uid://j1idq2vi4x6" path="res://Assets/Interior/CandleStick_Triple.gltf" id="26_17ddm"]
 [ext_resource type="PackedScene" uid="uid://dcmhs7sxckpai" path="res://Assets/Buildings/Prop_Crate.gltf" id="26_xg6iw"]
-[ext_resource type="PackedScene" uid="uid://bk2pl0owg5req" path="res://scenes/candle_light.tscn" id="27_nwkrx"]
+[ext_resource type="PackedScene" path="res://scenes/candle_light.tscn" id="27_nwkrx"]
 [ext_resource type="PackedScene" uid="uid://dbgo6u24uc4rx" path="res://Assets/Interior/Nightstand_Shelf.gltf" id="27_t7qha"]
 [ext_resource type="PackedScene" uid="uid://drk12227d8i8o" path="res://Assets/Interior/Book_7.gltf" id="28_nwkrx"]
 [ext_resource type="PackedScene" uid="uid://de6xh82r23is5" path="res://Assets/Interior/Book_5.gltf" id="29_hn078"]
@@ -266,7 +266,7 @@ visible = false
 [node name="MainMenu" parent="." instance=ExtResource("1_fjhts")]
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(-0.9304438, 0.027446583, 0.36540526, 0, 0.99719083, -0.07490173, -0.3664346, -0.069691844, -0.9278301, 1.6401367, 2.1645374, -5.1356506)
+transform = Transform3D(-0.9304438, 0.027446581, 0.36540526, 0, 0.9971908, -0.07490173, -0.3664346, -0.069691844, -0.9278301, 1.6401367, 2.1645374, -5.1356506)
 current = true
 script = ExtResource("79_8chjt")
 
@@ -2393,11 +2393,6 @@ transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91
 
 [node name="SpawnPoint17" type="Marker3D" parent="ItemManager"]
 transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, -3.7207236, 0, 4.7397676)
-
-[node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(-0.93044376, 0.027446564, 0.36540505, 0, 0.9971902, -0.074901685, -0.36643457, -0.0696918, -0.92782956, 1.6401367, 2.1645374, -5.1356506)
-current = true
-script = ExtResource("79_8chjt")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

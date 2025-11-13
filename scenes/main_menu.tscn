@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://x8x6vnpwdhb1"]
 
 [ext_resource type="Script" uid="uid://cdlqlgneor1sx" path="res://scenes/main_menu.gd" id="1_ekxnf"]
-[ext_resource type="Shader" uid="uid://bx8ev83vohh2m" path="res://scenes/main_menu.gdshader" id="1_l6cm7"]
+[ext_resource type="Shader" path="res://Materials/main_menu.gdshader" id="1_l6cm7"]
 [ext_resource type="StyleBox" uid="uid://jtb4nkwlbtsl" path="res://presets/BidButtonDefault.tres" id="3_8ln24"]
 [ext_resource type="StyleBox" uid="uid://rr26px8oukyy" path="res://presets/BidButtonPressed.tres" id="4_rtw2f"]
 [ext_resource type="FontFile" uid="uid://cn5vcc8ifkojw" path="res://Assets/EagleLake-Regular.ttf" id="5_oa1go"]
@@ -50,7 +50,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxFlat_vue75")
 text = "TEST BUTTON"
 
 [node name="Button" type="Button" parent="."]
