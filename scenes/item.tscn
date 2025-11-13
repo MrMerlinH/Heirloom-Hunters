@@ -25,4 +25,7 @@ texture_filter = 0
 texture = SubResource("ImageTexture_s8enn")
 hframes = 10
 vframes = 5
+frame = 5
 script = ExtResource("1_4gq7n")
+buyValue = 260.0
+sellValue = 498.0

@@ -24,10 +24,6 @@ Globals="*res://Globals.gd"
 
 runtime/balloon_path="res://Dialogs/balloon.tscn"
 
-[display]
-
-window/size/mode=3
-
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")

@@ -4,12 +4,12 @@ class_name Item extends Sprite3D
 
 @export var buyValue: float = 0.0
 @export var sellValue: float = 0
-@export var isEpic: bool = false
+@export var isEpic: bool = (randi() % 24) % 24 == 0
 
+var item_type = randi() % 50
 #enum NAMES = []
 
 func _ready() -> void:
-	var item_type = randi() % 50
 	set("frame", item_type)
 	
 	var minBuy = 0
@@ -50,7 +50,7 @@ func _ready() -> void:
 	
 	
 	#isEpic
-	if((randi() % 24) % 24 == 0):
+	if(isEpic):
 		print("Epic")
 		var img = ImageTexture.create_from_image(load("res://Assets/fantasy_epicweapons_pack1_nobg.png"))
 		self.texture = img
@@ -58,8 +58,4 @@ func _ready() -> void:
 		sellValue *= 1.6
 		pass
 	
-	pass
-
-func initalize(startingPos):
-	#self.position = startingPos
 	pass
