@@ -26,5 +26,6 @@ func _ready() -> void:
 		spawned_item_dict[itemId] = [item_name, sprite.buyValue, sprite.sellValue, sprite.item_type]
 		add_child(itemToSpawn)
 		itemId += 1
+	Globals.spawned_item_names = spawned_item_names
 	pass
 	print(spawned_item_dict)

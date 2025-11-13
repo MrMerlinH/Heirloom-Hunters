@@ -1,0 +1,144 @@
+[gd_scene load_steps=10 format=3 uid="uid://bmof4lf5tr5c6"]
+
+[ext_resource type="Script" uid="uid://cbpmlk2oua4ep" path="res://scenes/bid_button.gd" id="1_00uwc"]
+[ext_resource type="FontFile" uid="uid://cn5vcc8ifkojw" path="res://Assets/EagleLake-Regular.ttf" id="1_7o26y"]
+[ext_resource type="StyleBox" uid="uid://jtb4nkwlbtsl" path="res://presets/BidButtonDefault.tres" id="2_pabke"]
+[ext_resource type="Texture2D" uid="uid://b76nlhhin0abp" path="res://Assets/UI/UI_TravelBook_IconCoin01a.png" id="3_00uwc"]
+[ext_resource type="StyleBox" uid="uid://rr26px8oukyy" path="res://presets/BidButtonPressed.tres" id="3_7asqd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_00uwc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7asqd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g2l3v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q6fw3"]
+
+[node name="BidControlls" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 14.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_00uwc")
+
+[node name="Button" type="Button" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 870.0
+offset_top = 1.0
+offset_right = 912.0
+offset_bottom = 18.167
+scale = Vector2(6, 6)
+theme_override_fonts/font = ExtResource("1_7o26y")
+theme_override_styles/normal = ExtResource("2_pabke")
+theme_override_styles/pressed = ExtResource("3_7asqd")
+theme_override_styles/hover = ExtResource("2_pabke")
+theme_override_styles/disabled = ExtResource("3_7asqd")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_00uwc")
+
+[node name="Button5" type="Button" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1025.09
+offset_top = 214.0
+offset_right = 1041.2567
+offset_bottom = 230.16667
+scale = Vector2(6, 6)
+theme_override_fonts/font = ExtResource("1_7o26y")
+theme_override_styles/normal = ExtResource("2_pabke")
+theme_override_styles/pressed = ExtResource("3_7asqd")
+theme_override_styles/hover = ExtResource("2_pabke")
+theme_override_styles/disabled = ExtResource("3_7asqd")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_00uwc")
+
+[node name="Button6" type="Button" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 870.0
+offset_top = 214.0
+offset_right = 894.6667
+offset_bottom = 230.16667
+scale = Vector2(6, 6)
+theme_override_fonts/font = ExtResource("1_7o26y")
+theme_override_styles/normal = ExtResource("2_pabke")
+theme_override_styles/pressed = ExtResource("3_7asqd")
+theme_override_styles/hover = ExtResource("2_pabke")
+theme_override_styles/disabled = ExtResource("3_7asqd")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_00uwc")
+
+[node name="UiTravelBookIconCoin01a" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1044, 54.000008)
+scale = Vector2(4.113065, 4.113065)
+texture = ExtResource("3_00uwc")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 925.0
+offset_top = 22.0
+offset_right = 997.0
+offset_bottom = 89.0
+theme_override_fonts/font = ExtResource("1_7o26y")
+theme_override_font_sizes/font_size = 40
+text = "Bid"
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 230.0
+offset_right = 1115.0
+offset_bottom = 297.0
+theme_override_fonts/font = ExtResource("1_7o26y")
+theme_override_font_sizes/font_size = 40
+text = "+50"
+
+[node name="Label3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 885.0
+offset_top = 230.0
+offset_right = 1001.0
+offset_bottom = 297.0
+theme_override_fonts/font = ExtResource("1_7o26y")
+theme_override_font_sizes/font_size = 40
+text = "+500"
+
+[node name="Button2" type="Button" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 870.00006
+offset_top = 108.000015
+offset_right = 912.00006
+offset_bottom = 125.167015
+scale = Vector2(6, 6)
+theme_override_fonts/font = ExtResource("1_7o26y")
+theme_override_styles/normal = ExtResource("2_pabke")
+theme_override_styles/pressed = ExtResource("3_7asqd")
+theme_override_styles/hover = ExtResource("2_pabke")
+theme_override_styles/disabled = ExtResource("2_pabke")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_00uwc")
+disabled = true
+
+[node name="LineEdit" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 890.0
+offset_top = 126.0
+offset_right = 1112.0
+offset_bottom = 199.0
+theme_override_fonts/font = ExtResource("1_7o26y")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7asqd")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_g2l3v")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_q6fw3")
+placeholder_text = "Bid Amount"
+max_length = 10
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button5" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button6" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_pressed"]
