@@ -1,6 +1,6 @@
-[gd_scene load_steps=96 format=3 uid="uid://b0m80ck4lvg4c"]
+[gd_scene load_steps=89 format=3 uid="uid://b0m80ck4lvg4c"]
 
-[ext_resource type="Shader" uid="uid://bvbxc35fdeaf0" path="res://Materials/skyShader.gdshader" id="1_aj7ea"]
+[ext_resource type="Shader" path="res://Materials/skyShader.gdshader" id="1_aj7ea"]
 [ext_resource type="PackedScene" uid="uid://x8x6vnpwdhb1" path="res://scenes/main_menu.tscn" id="1_fjhts"]
 [ext_resource type="Script" uid="uid://ch8pe07swybud" path="res://scenes/GameManager.gd" id="1_ogwdy"]
 [ext_resource type="PackedScene" uid="uid://b637gutwwumjn" path="res://Assets/Buildings/Wall_Plaster_Straight_Base.gltf" id="2_1enmr"]
@@ -29,7 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://cas3ufhycvtc6" path="res://Assets/Buildings/Prop_Vine5.gltf" id="25_7txqa"]
 [ext_resource type="PackedScene" uid="uid://j1idq2vi4x6" path="res://Assets/Interior/CandleStick_Triple.gltf" id="26_17ddm"]
 [ext_resource type="PackedScene" uid="uid://dcmhs7sxckpai" path="res://Assets/Buildings/Prop_Crate.gltf" id="26_xg6iw"]
-[ext_resource type="PackedScene" uid="uid://bk2pl0owg5req" path="res://scenes/candle_light.tscn" id="27_nwkrx"]
+[ext_resource type="PackedScene" path="res://scenes/candle_light.tscn" id="27_nwkrx"]
 [ext_resource type="PackedScene" uid="uid://dbgo6u24uc4rx" path="res://Assets/Interior/Nightstand_Shelf.gltf" id="27_t7qha"]
 [ext_resource type="PackedScene" uid="uid://drk12227d8i8o" path="res://Assets/Interior/Book_7.gltf" id="28_nwkrx"]
 [ext_resource type="PackedScene" uid="uid://de6xh82r23is5" path="res://Assets/Interior/Book_5.gltf" id="29_hn078"]
@@ -78,10 +78,8 @@
 [ext_resource type="PackedScene" uid="uid://cql0w3uodmy7g" path="res://Assets/Nature/TwistedTree_4.gltf" id="74_n3w1x"]
 [ext_resource type="PackedScene" uid="uid://db15kqgo8db6m" path="res://Assets/Nature/TwistedTree_3.gltf" id="75_8chjt"]
 [ext_resource type="Script" uid="uid://cal60m151sx2q" path="res://scenes/item_manager.gd" id="76_fjhts"]
-[ext_resource type="PackedScene" uid="uid://dtkv6s2ey5du2" path="res://Assets/npcs/rich_citizzens_11.tscn" id="78_dbi5f"]
 [ext_resource type="Script" uid="uid://c78tl4ukh1uma" path="res://scenes/camera_3d.gd" id="79_8chjt"]
-[ext_resource type="Script" uid="uid://cfv3d0sdhwbht" path="res://Assets/npcs/rich_citizzens_11.gd" id="79_dbi5f"]
-[ext_resource type="PackedScene" uid="uid://8arwwjavu4lm" path="res://scenes/test_3d_scene.tscn" id="80_txu0y"]
+[ext_resource type="PackedScene" uid="uid://8arwwjavu4lm" path="res://scenes/Auctioneer.tscn" id="80_txu0y"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_d7w74"]
 shader = ExtResource("1_aj7ea")
@@ -168,6 +166,18 @@ tracks/2/keys = {
 "update": 0,
 "values": [Vector3(0.074971944, 2.7664185, 0)]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Auctioneer:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(2.4040964, -0.03553605, 1.4678109)]
+}
 
 [sub_resource type="Animation" id="Animation_t1okt"]
 resource_name = "fly_in"
@@ -208,118 +218,23 @@ tracks/2/keys = {
 "update": 0,
 "values": [Vector3(-0.121376954, -3.110885, 0), Vector3(-0.09956044, -3.102092, 0), Vector3(0.0052359877, -2.9373891, 0), Vector3(-0.05235988, -3.8397243, 0)]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Auctioneer:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3.62, 6.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(2.4040964, -0.03553605, 1.4678109), Vector3(2.4040964, -0.03553605, 1.4678109), Vector3(1.489, 0.154, 2.403)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ql6h6"]
 _data = {
 &"RESET": SubResource("Animation_fjhts"),
 &"fly_in": SubResource("Animation_t1okt")
-}
-
-[sub_resource type="Animation" id="Animation_8chjt"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(2.0214942, -2.2259698, 3.0524123)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:talk")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 2.857104, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_n3w1x"]
-resource_name = "flyIn"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(2.0214942, -2.2259698, 3.0524123), Vector3(0.8614192, 0.30123615, 2.066141)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:talk")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.5),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-
-[sub_resource type="Animation" id="Animation_dbi5f"]
-resource_name = "talk in rooom"
-length = 0.5
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 0
-tracks/0/loop_wrap = false
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0.8614192, 0.30123615, 2.066141)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:rotation")
-tracks/1/interp = 0
-tracks/1/loop_wrap = false
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.16666667, 0.3, 0.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 2.857104, 0), Vector3(-0.12217305, 2.612758, -0.97912973), Vector3(0, 2.857104, 0), Vector3(0, 2.612758, 0.36128315)]
-}
-
-[sub_resource type="Animation" id="Animation_txu0y"]
-resource_name = "upDown"
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_ri5eq"]
-_data = {
-&"RESET": SubResource("Animation_8chjt"),
-&"flyIn": SubResource("Animation_n3w1x"),
-&"talk in rooom": SubResource("Animation_dbi5f"),
-&"upDown": SubResource("Animation_txu0y")
 }
 
 [node name="Node3D" type="Node3D"]
@@ -2449,7 +2364,7 @@ transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91
 transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, -3.7207236, 0, 4.7397676)
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(-0.93044376, 0.027446583, 0.36540508, 0, 0.99719083, -0.07490169, -0.36643457, -0.069691844, -0.9278297, 1.6401367, 2.1645374, -5.1356506)
+transform = Transform3D(-0.93044376, 0.027446572, 0.36540505, 0, 0.9971904, -0.074901685, -0.36643457, -0.06969182, -0.92782956, 1.6401367, 2.1645374, -5.1356506)
 current = true
 script = ExtResource("79_8chjt")
 
@@ -2458,20 +2373,8 @@ libraries = {
 &"": SubResource("AnimationLibrary_ql6h6")
 }
 
-[node name="rich_citizzens_1" parent="." instance=ExtResource("78_dbi5f")]
-transform = Transform3D(-0.95980525, 0, 0.28066662, 0, 1, 0, -0.28066662, 0, -0.95980525, 2.0214942, -2.2259698, 3.0524123)
-visible = false
-script = ExtResource("79_dbi5f")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="rich_citizzens_1"]
-libraries = {
-&"": SubResource("AnimationLibrary_ri5eq")
-}
-
-[node name="test 3d scene" parent="." instance=ExtResource("80_txu0y")]
-visible = false
+[node name="Auctioneer" parent="." instance=ExtResource("80_txu0y")]
+transform = Transform3D(0.28460097, 0, 0.95864606, 0, 1, 0, -0.95864606, 0, 0.28460097, 2.4040964, -0.03553605, 1.4678109)
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="FlyInDoorAnimationFinished"]
 [connection signal="animation_finished" from="AnimationPlayer" to="Camera3D" method="_on_animation_player_animation_finished"]
-[connection signal="animation_finished" from="rich_citizzens_1/AnimationPlayer" to="rich_citizzens_1" method="_on_animation_player_animation_finished"]
-[connection signal="ClosedChatbox" from="test 3d scene" to="rich_citizzens_1" method="_on_test_3d_scene_closed_chatbox"]

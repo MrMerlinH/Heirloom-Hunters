@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://b063m750s862s"
+path="res://.godot/imported/CallingStuffFromDialog.dialogue-834e7022b66aa7ff3512d5a2b840a840.tres"
+
+[deps]
+
+source_file="res://Dialogs/CallingStuffFromDialog.dialogue"
+dest_files=["res://.godot/imported/CallingStuffFromDialog.dialogue-834e7022b66aa7ff3512d5a2b840a840.tres"]
+
+[params]
+
+defaults=true

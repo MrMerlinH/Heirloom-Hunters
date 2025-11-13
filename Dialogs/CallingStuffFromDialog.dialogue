@@ -1,0 +1,5 @@
+~ start
+Nathan: this is some dialogue.
+do debug("bro ich printe das aus dem dialog system")
+do Globals.hardcoded_animation_spamton_stop()
+=> END

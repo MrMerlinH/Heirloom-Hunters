@@ -1,0 +1,101 @@
+[gd_scene load_steps=9 format=3 uid="uid://8arwwjavu4lm"]
+
+[ext_resource type="Script" uid="uid://bna5xmlb7cmqw" path="res://scenes/test_3d_scene.gd" id="1_ahwgs"]
+[ext_resource type="PackedScene" uid="uid://jmuu85qbs0ei" path="res://scenes/auctioneer_ai.tscn" id="2_vyv7f"]
+[ext_resource type="PackedScene" uid="uid://c3qim47exwmif" path="res://Dialogs/balloon.tscn" id="3_vyv7f"]
+[ext_resource type="PackedScene" uid="uid://dtkv6s2ey5du2" path="res://Assets/npcs/rich_citizzens_11.tscn" id="4_umvoe"]
+[ext_resource type="Script" uid="uid://cfv3d0sdhwbht" path="res://Assets/npcs/rich_citizzens_11.gd" id="5_poeqp"]
+
+[sub_resource type="Animation" id="Animation_8chjt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:talk")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 2.857104, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dbi5f"]
+resource_name = "talk in rooom"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.16666667, 0.3, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.715, 0.605, -0.015), Vector3(0.715, 0.605, -0.015), Vector3(-0.235, 0.33, 0), Vector3(0.715, 0.605, -0.015)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.3, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 2.857104, 0), Vector3(-0.12217305, 2.612758, -0.97912973), Vector3(0, 6.2831855, -0.19896753), Vector3(0, 2.612758, 0.36128315)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ri5eq"]
+_data = {
+&"RESET": SubResource("Animation_8chjt"),
+&"talk in rooom": SubResource("Animation_dbi5f")
+}
+
+[node name="Auctioneer" type="Node3D"]
+script = ExtResource("1_ahwgs")
+
+[node name="AuctioneerAi" parent="." instance=ExtResource("2_vyv7f")]
+
+[node name="ExampleBalloon" parent="." instance=ExtResource("3_vyv7f")]
+
+[node name="TalkAnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../rich_citizzens_1")
+libraries = {
+&"": SubResource("AnimationLibrary_ri5eq")
+}
+
+[node name="rich_citizzens_1" parent="." instance=ExtResource("4_umvoe")]
+transform = Transform3D(-0.95980525, 0, 0.28066662, 0, 1, 0, -0.28066662, 0, -0.95980525, 0, 0, 0)
+script = ExtResource("5_poeqp")
+
+[connection signal="visibility_changed" from="ExampleBalloon" to="." method="_on_example_balloon_visibility_changed"]
+[connection signal="animation_finished" from="TalkAnimationPlayer" to="rich_citizzens_1" method="_on_animation_player_animation_finished"]
