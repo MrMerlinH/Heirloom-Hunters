@@ -11,16 +11,18 @@ data = {
 "width": 320
 }
 
-[sub_resource type="ImageTexture" id="ImageTexture_4gq7n"]
+[sub_resource type="ImageTexture" id="ImageTexture_s8enn"]
 image = SubResource("Image_4gq7n")
 
-[node name="Sprite3D" type="Sprite3D"]
-transform = Transform3D(3.426, 0, 0, 0, 3.426, 0, 0, 0, 1.5, 3.156066e-05, 0.0028259456, 0)
+[node name="Item" type="Node3D"]
+
+[node name="Node3D" type="Sprite3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.35, 0)
 billboard = 2
 shaded = true
 alpha_cut = 2
 texture_filter = 0
-texture = SubResource("ImageTexture_4gq7n")
+texture = SubResource("ImageTexture_s8enn")
 hframes = 10
 vframes = 5
 script = ExtResource("1_4gq7n")

@@ -80,6 +80,7 @@
 [ext_resource type="PackedScene" uid="uid://dtkv6s2ey5du2" path="res://Assets/npcs/rich_citizzens_11.tscn" id="78_dbi5f"]
 [ext_resource type="Script" uid="uid://cfv3d0sdhwbht" path="res://Assets/npcs/rich_citizzens_11.gd" id="79_dbi5f"]
 [ext_resource type="PackedScene" uid="uid://8arwwjavu4lm" path="res://scenes/test_3d_scene.tscn" id="80_txu0y"]
+[ext_resource type="Script" uid="uid://cal60m151sx2q" path="res://scenes/item_manager.gd" id="76_fjhts"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_d7w74"]
 shader = ExtResource("1_aj7ea")
@@ -127,6 +128,46 @@ adjustment_saturation = 1.25
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_1enmr"]
 
 [sub_resource type="Compositor" id="Compositor_aj7ea"]
+
+[sub_resource type="Animation" id="Animation_t1okt"]
+resource_name = "fly_in"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Building/Door_4_Flat2:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6.2),
+"transitions": PackedFloat32Array(0.20306297, 0.9012553),
+"update": 0,
+"values": [Vector3(0, -3.1415925, 0), Vector3(0, -0.6702064, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.1633332, 3.6, 5.1),
+"transitions": PackedFloat32Array(3.4822025, 1, 3.0314324, 1),
+"update": 0,
+"values": [Vector3(1.7244701, 2.0182824, -5.391945), Vector3(0.9046469, 1.9722185, -1.4428787), Vector3(1.2915249, 1.6945689, 1.2992554), Vector3(1.5099525, 1.9228363, 1.2608566)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera3D:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.1633332, 3.6, 5.1),
+"transitions": PackedFloat32Array(1, 3.8637455, 3.0314324, 2.7320814),
+"update": 0,
+"values": [Vector3(0.0052359877, -3.2847097, 0), Vector3(-0.09956044, -3.102092, 0), Vector3(0.0052359877, -2.9373891, 0), Vector3(-0.19547687, -3.8397243, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_fjhts"]
 length = 0.001
@@ -2371,7 +2412,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 9)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.379077, -3.5762787e-07, 5.933849)
 
 [node name="CommonTree_42" parent="Interior" instance=ExtResource("69_fjhts")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.418752, 0, -2.6182852)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.22217, 0, -2.6182852)
 
 [node name="Pebble_Round_22" parent="Interior" instance=ExtResource("70_ql6h6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0939007, 0, -4.2298927)
@@ -2392,12 +2433,61 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.662479, 0, 15.498184)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.735621, 0, 1.5684872)
 
 [node name="ItemManager" type="Node" parent="."]
+script = ExtResource("76_fjhts")
 
 [node name="SpawnPoint" type="Marker3D" parent="ItemManager"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4047165, 1.2359455, 4.5135627)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56010914, 0.14887136, 7.094689)
+
+[node name="SpawnPoint2" type="Marker3D" parent="ItemManager"]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -2.65231, 0.42580897, 6.5383687)
+
+[node name="SpawnPoint3" type="Marker3D" parent="ItemManager"]
+transform = Transform3D(0.9239597, 0, 0.38248998, 0, 1, 0, -0.38248998, 0, 0.9239597, -3.0192401, 0.42580897, 6.1714387)
+
+[node name="SpawnPoint4" type="Marker3D" parent="ItemManager"]
+transform = Transform3D(0.9239597, 0, 0.38248998, 0, 1, 0, -0.38248998, 0, 0.9239597, -3.5964544, 0.4258089, 2.8462238)
+
+[node name="SpawnPoint5" type="Marker3D" parent="ItemManager"]
+transform = Transform3D(0.9239597, 0, 0.38248998, 0, 1, 0, -0.38248998, 0, 0.9239597, 3.1794834, 0.2603231, 0.4917351)
+
+[node name="SpawnPoint6" type="Marker3D" parent="ItemManager"]
+transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, 3.7081091, 1.4902959, 1.2075353)
+
+[node name="SpawnPoint7" type="Marker3D" parent="ItemManager"]
+transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, 2.889078, 0.41150188, 6.07991)
+
+[node name="SpawnPoint8" type="Marker3D" parent="ItemManager"]
+transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, 3.6583414, 0, 7.7138195)
+
+[node name="SpawnPoint9" type="Marker3D" parent="ItemManager"]
+transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, 3.2936087, 0, 3.4419546)
+
+[node name="SpawnPoint10" type="Marker3D" parent="ItemManager"]
+transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, -1.2480974, 0, 3.7749739)
+
+[node name="SpawnPoint11" type="Marker3D" parent="ItemManager"]
+transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, 1.8475416, 0, 7.5436816)
+
+[node name="SpawnPoint12" type="Marker3D" parent="ItemManager"]
+transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, 1.2792628, 0.096084744, 4.6405387)
+
+[node name="SpawnPoint13" type="Marker3D" parent="ItemManager"]
+transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, 2.3607218, 0, 4.4150877)
+
+[node name="SpawnPoint14" type="Marker3D" parent="ItemManager"]
+transform = Transform3D(-0.9364275, 0, -0.3508613, 0, 1, 0, 0.3508613, 0, -0.9364275, 0.23572743, 1.7555329, 7.77014)
+
+[node name="SpawnPoint15" type="Marker3D" parent="ItemManager"]
+transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, -3.557594, 0, 1.6863221)
+
+[node name="SpawnPoint16" type="Marker3D" parent="ItemManager"]
+transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, -1.7456573, 0.7991655, 1.1586294)
+
+[node name="SpawnPoint17" type="Marker3D" parent="ItemManager"]
+transform = Transform3D(-0.91025066, 0, 0.4140578, 0, 1, 0, -0.4140578, 0, -0.91025066, -3.7207236, 0, 4.7397676)
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(-0.93044376, 0.027446589, 0.36540514, 0, 0.997191, -0.07490171, -0.36643457, -0.06969186, -0.9278298, 1.6401367, 2.1645374, -5.1356506)
+transform = Transform3D(-0.93044376, 0.027446585, 0.36540514, 0, 0.9971909, -0.07490171, -0.36643457, -0.06969185, -0.9278298, 1.6401367, 2.1645374, -5.1356506)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
