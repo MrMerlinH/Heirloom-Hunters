@@ -105,6 +105,8 @@ func _on_texture_button_pressed() -> void:
 					get_tree().change_scene_to_packed(gameOverScene)
 					pass
 				else:
+					Globals.totalMoneySpent = 0
+					Globals.totalBuyValue = 0
 					
 					#TODO Start new round logic
 					pass
