@@ -1,6 +1,8 @@
-[gd_scene load_steps=84 format=3 uid="uid://d0obi15awk4ts"]
+[gd_scene load_steps=94 format=3 uid="uid://b0m80ck4lvg4c"]
 
-[ext_resource type="Shader" uid="uid://bvbxc35fdeaf0" path="res://Materials/skyShader.gdshader" id="1_aj7ea"]
+[ext_resource type="Shader" path="res://Materials/skyShader.gdshader" id="1_aj7ea"]
+[ext_resource type="PackedScene" uid="uid://x8x6vnpwdhb1" path="res://scenes/main_menu.tscn" id="1_fjhts"]
+[ext_resource type="Script" uid="uid://ch8pe07swybud" path="res://scenes/GameManager.gd" id="1_ogwdy"]
 [ext_resource type="PackedScene" uid="uid://b637gutwwumjn" path="res://Assets/Buildings/Wall_Plaster_Straight_Base.gltf" id="2_1enmr"]
 [ext_resource type="PackedScene" uid="uid://b2n52ypaaptyy" path="res://Assets/Buildings/Wall_Plaster_Door_Flat.gltf" id="5_6l3rs"]
 [ext_resource type="PackedScene" uid="uid://ckg55bf6bigax" path="res://Assets/Buildings/Window_Wide_Flat1.gltf" id="5_umdqk"]
@@ -27,7 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://cas3ufhycvtc6" path="res://Assets/Buildings/Prop_Vine5.gltf" id="25_7txqa"]
 [ext_resource type="PackedScene" uid="uid://j1idq2vi4x6" path="res://Assets/Interior/CandleStick_Triple.gltf" id="26_17ddm"]
 [ext_resource type="PackedScene" uid="uid://dcmhs7sxckpai" path="res://Assets/Buildings/Prop_Crate.gltf" id="26_xg6iw"]
-[ext_resource type="PackedScene" uid="uid://bk2pl0owg5req" path="res://scenes/candle_light.tscn" id="27_nwkrx"]
+[ext_resource type="PackedScene" path="res://scenes/candle_light.tscn" id="27_nwkrx"]
 [ext_resource type="PackedScene" uid="uid://dbgo6u24uc4rx" path="res://Assets/Interior/Nightstand_Shelf.gltf" id="27_t7qha"]
 [ext_resource type="PackedScene" uid="uid://drk12227d8i8o" path="res://Assets/Interior/Book_7.gltf" id="28_nwkrx"]
 [ext_resource type="PackedScene" uid="uid://de6xh82r23is5" path="res://Assets/Interior/Book_5.gltf" id="29_hn078"]
@@ -75,6 +77,9 @@
 [ext_resource type="PackedScene" uid="uid://bwq4427vysgst" path="res://Assets/Nature/TwistedTree_5.gltf" id="73_txu0y"]
 [ext_resource type="PackedScene" uid="uid://cql0w3uodmy7g" path="res://Assets/Nature/TwistedTree_4.gltf" id="74_n3w1x"]
 [ext_resource type="PackedScene" uid="uid://db15kqgo8db6m" path="res://Assets/Nature/TwistedTree_3.gltf" id="75_8chjt"]
+[ext_resource type="PackedScene" uid="uid://dtkv6s2ey5du2" path="res://Assets/npcs/rich_citizzens_11.tscn" id="78_dbi5f"]
+[ext_resource type="Script" uid="uid://cfv3d0sdhwbht" path="res://Assets/npcs/rich_citizzens_11.gd" id="79_dbi5f"]
+[ext_resource type="PackedScene" uid="uid://8arwwjavu4lm" path="res://scenes/test_3d_scene.tscn" id="80_txu0y"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_d7w74"]
 shader = ExtResource("1_aj7ea")
@@ -84,8 +89,8 @@ shader_parameter/sunset_top_color = Color(0.7, 0.75, 1, 1)
 shader_parameter/sunset_bottom_color = Color(1, 0.5, 0.7, 1)
 shader_parameter/night_top_color = Color(0.02, 0, 0.04, 1)
 shader_parameter/night_bottom_color = Color(0.1, 0, 0.2, 1)
-shader_parameter/horizon_color = Color(0.254723, 0.24047607, 0.24676919, 1)
-shader_parameter/horizon_blur = 0.0499999988824
+shader_parameter/horizon_color = Color(1, 0.8745098, 0.6666667, 1)
+shader_parameter/horizon_blur = 0.05
 shader_parameter/sun_color = Color(10, 8, 1, 1)
 shader_parameter/sun_sunset_color = Color(10, 0, 0, 1)
 shader_parameter/sun_size = 0.2
@@ -114,50 +119,14 @@ sky_material = SubResource("ShaderMaterial_d7w74")
 background_mode = 2
 sky = SubResource("Sky_0814m")
 ssao_enabled = true
+volumetric_fog_density = 0.02
+adjustment_enabled = true
+adjustment_contrast = 1.25
+adjustment_saturation = 1.25
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_1enmr"]
 
 [sub_resource type="Compositor" id="Compositor_aj7ea"]
-
-[sub_resource type="Animation" id="Animation_t1okt"]
-resource_name = "fly_in"
-length = 10.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Building/Door_4_Flat2:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 6.2),
-"transitions": PackedFloat32Array(0.20306297, 0.9012553),
-"update": 0,
-"values": [Vector3(0, -3.1415925, 0), Vector3(0, -0.6702064, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Camera3D:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 2.1633332, 3.6, 5.1),
-"transitions": PackedFloat32Array(3.4822025, 1, 3.0314324, 1),
-"update": 0,
-"values": [Vector3(1.6401367, 2.1645374, -5.1356506), Vector3(0.9046469, 1.9722185, -1.4428787), Vector3(1.2915249, 1.6945689, 1.2992554), Vector3(1.5099525, 1.9228363, 1.2608566)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Camera3D:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 2.1633332, 3.6, 5.1),
-"transitions": PackedFloat32Array(1, 3.8637455, 3.0314324, 2.7320814),
-"update": 0,
-"values": [Vector3(-0.121376954, -3.110885, 0), Vector3(-0.09956044, -3.102092, 0), Vector3(0.0052359877, -2.9373891, 0), Vector3(-0.05235988, -3.8397243, 0)]
-}
 
 [sub_resource type="Animation" id="Animation_fjhts"]
 length = 0.001
@@ -198,13 +167,165 @@ tracks/2/keys = {
 "values": [Vector3(0.074971944, 2.7664185, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_t1okt"]
+resource_name = "fly_in"
+length = 6.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Building/Door_4_Flat2:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6.2),
+"transitions": PackedFloat32Array(0.20306297, 0.9012553),
+"update": 0,
+"values": [Vector3(0, -3.1415925, 0), Vector3(0, -0.6702064, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.3666666, 3.7666667, 5.266667),
+"transitions": PackedFloat32Array(3.4822025, 1, 3.0314324, 1),
+"update": 0,
+"values": [Vector3(1.6401367, 2.1645374, -5.1356506), Vector3(0.9046469, 1.9722185, -1.4428787), Vector3(1.2915249, 1.6945689, 1.2992554), Vector3(1.5099525, 1.9228363, 1.2608566)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera3D:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.3666666, 3.7666667, 5.266667),
+"transitions": PackedFloat32Array(1, 3.8637455, 3.0314324, 2.7320814),
+"update": 0,
+"values": [Vector3(-0.121376954, -3.110885, 0), Vector3(-0.09956044, -3.102092, 0), Vector3(0.0052359877, -2.9373891, 0), Vector3(-0.05235988, -3.8397243, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ql6h6"]
 _data = {
 &"RESET": SubResource("Animation_fjhts"),
 &"fly_in": SubResource("Animation_t1okt")
 }
 
+[sub_resource type="Animation" id="Animation_txu0y"]
+resource_name = "upDown"
+
+[sub_resource type="Animation" id="Animation_n3w1x"]
+resource_name = "flyIn"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(2.0214942, -2.2259698, 3.0524123), Vector3(0.8614192, 0.30123615, 2.066141)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:talk")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_8chjt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(2.0214942, -2.2259698, 3.0524123)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:talk")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 2.857104, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dbi5f"]
+resource_name = "talk in rooom"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.8614192, 0.30123615, 2.066141)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 2.857104, 0), Vector3(-0.12217305, 2.612758, -0.97912973), Vector3(0, 2.857104, 0), Vector3(0, 2.612758, 0.36128315)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ri5eq"]
+_data = {
+&"RESET": SubResource("Animation_8chjt"),
+&"flyIn": SubResource("Animation_n3w1x"),
+&"talk in rooom": SubResource("Animation_dbi5f"),
+&"upDown": SubResource("Animation_txu0y")
+}
+
 [node name="Node3D" type="Node3D"]
+script = ExtResource("1_ogwdy")
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="MainMenu" parent="." instance=ExtResource("1_fjhts")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_q712h")
@@ -213,6 +334,7 @@ compositor = SubResource("Compositor_aj7ea")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.9801329, -0.19258083, -0.047455654, -0.19834171, 0.9516646, 0.23450878, -3.0349433e-08, 0.23926218, -0.97095484, 0, 14.999744, 0)
+light_color = Color(1, 0.8745098, 0.6666667, 1)
 shadow_enabled = true
 
 [node name="Moon" type="DirectionalLight3D" parent="."]
@@ -2275,10 +2397,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.735621, 0, 1.5684872)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4047165, 1.2359455, 4.5135627)
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(-0.93044376, 0.027446589, 0.3654052, 0, 0.997191, -0.074901715, -0.36643457, -0.06969186, -0.9278299, 1.6401367, 2.1645374, -5.1356506)
+transform = Transform3D(-0.93044376, 0.027446589, 0.36540514, 0, 0.997191, -0.07490171, -0.36643457, -0.06969186, -0.9278298, 1.6401367, 2.1645374, -5.1356506)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_ql6h6")
 }
 autoplay = "fly_in"
+
+[node name="rich_citizzens_1" parent="." instance=ExtResource("78_dbi5f")]
+transform = Transform3D(-0.95980525, 0, 0.28066662, 0, 1, 0, -0.28066662, 0, -0.95980525, 2.0214942, -2.2259698, 3.0524123)
+script = ExtResource("79_dbi5f")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="rich_citizzens_1"]
+libraries = {
+&"": SubResource("AnimationLibrary_ri5eq")
+}
+
+[node name="test 3d scene" parent="." instance=ExtResource("80_txu0y")]
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="FlyInDoorAnimationFinished"]
+[connection signal="animation_finished" from="rich_citizzens_1/AnimationPlayer" to="rich_citizzens_1" method="_on_animation_player_animation_finished"]
+[connection signal="ClosedChatbox" from="test 3d scene" to="rich_citizzens_1" method="_on_test_3d_scene_closed_chatbox"]

@@ -8,6 +8,5 @@ func _process(delta: float) -> void:
 	
 	var sampledNoise = noise.noise.get_noise_1d(time_passed)
 	sampledNoise = abs(sampledNoise)
-	print(sampledNoise)
 	light_energy = 0.3+sampledNoise
 	pass
