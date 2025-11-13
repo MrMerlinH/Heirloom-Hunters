@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://dc3phxdt7o0fd"]
+[gd_scene load_steps=7 format=3 uid="uid://dc3phxdt7o0fd"]
 
-[ext_resource type="Texture2D" uid="uid://m72473y3ibhl" path="res://Assets/UI/UI_TravelBook_Slot01b.png" id="1_nkd88"]
+[ext_resource type="Texture2D" uid="uid://bebvslmgrf46v" path="res://Assets/UI/UI_TravelBook_Slot01a.png" id="1_7bijn"]
+[ext_resource type="Script" uid="uid://c1jledxtuehcu" path="res://scenes/item_ui_element.gd" id="1_7h8n4"]
 [ext_resource type="FontFile" uid="uid://cn5vcc8ifkojw" path="res://Assets/EagleLake-Regular.ttf" id="2_7bijn"]
 [ext_resource type="Texture2D" uid="uid://lxfr521ih8nn" path="res://Assets/UI/UI_TravelBook_SlotCursor01a_3.png" id="3_7bijn"]
 
@@ -19,6 +20,7 @@ image = SubResource("Image_7h8n4")
 [node name="ItemUIElement" type="Control"]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_7h8n4")
 
 [node name="Card" type="Control" parent="."]
 anchors_preset = 0
@@ -34,7 +36,7 @@ anchor_bottom = 8.564
 offset_right = -159.00002
 offset_bottom = -294.76
 scale = Vector2(10, 10)
-texture = ExtResource("1_nkd88")
+texture = ExtResource("1_7bijn")
 region_rect = Rect2(0, 0, 30, 30)
 patch_margin_left = 3
 patch_margin_top = 3
@@ -64,7 +66,7 @@ patch_margin_top = 6
 patch_margin_right = 6
 patch_margin_bottom = 6
 
-[node name="Cost2" type="RichTextLabel" parent="Card"]
+[node name="Name" type="RichTextLabel" parent="Card"]
 texture_filter = 2
 layout_mode = 0
 offset_left = 20.0
@@ -80,6 +82,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Cost" type="RichTextLabel" parent="Card"]
+visible = false
 texture_filter = 2
 layout_mode = 0
 offset_left = 44.0
@@ -93,9 +96,10 @@ fit_content = true
 scroll_active = false
 
 [node name="CostValue" type="RichTextLabel" parent="Card"]
+visible = false
 texture_filter = 2
 layout_mode = 0
-offset_left = 159.0
+offset_left = 133.0
 offset_top = 357.0
 offset_right = 272.0
 offset_bottom = 410.0
@@ -104,14 +108,15 @@ theme_override_font_sizes/normal_font_size = 28
 text = "12345"
 fit_content = true
 scroll_active = false
+horizontal_alignment = 1
 
 [node name="Sold For" type="RichTextLabel" parent="Card"]
 texture_filter = 2
 layout_mode = 0
 offset_left = 47.0
-offset_top = 407.0
+offset_top = 380.0
 offset_right = 141.0
-offset_bottom = 460.0
+offset_bottom = 433.0
 theme_override_fonts/normal_font = ExtResource("2_7bijn")
 theme_override_font_sizes/normal_font_size = 32
 text = "Sold:"
@@ -121,12 +126,13 @@ scroll_active = false
 [node name="SoldValue" type="RichTextLabel" parent="Card"]
 texture_filter = 2
 layout_mode = 0
-offset_left = 159.0
-offset_top = 411.0
+offset_left = 133.0
+offset_top = 384.0
 offset_right = 272.0
-offset_bottom = 464.0
+offset_bottom = 437.0
 theme_override_fonts/normal_font = ExtResource("2_7bijn")
 theme_override_font_sizes/normal_font_size = 28
 text = "12345"
 fit_content = true
 scroll_active = false
+horizontal_alignment = 1

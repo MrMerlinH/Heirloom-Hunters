@@ -13,18 +13,25 @@ var spawned_item_dict = {}
 
 func _ready() -> void:
 	var itemId = 0	
+	var itemSum = 0
 	var spawnPoints:Array = get_children()
 	for item in (randi() % 5) + 5:
 		var randomSpawn = spawnPoints.pop_at(randi()%len(spawnPoints))
 		var itemToSpawn = itemScene.instantiate()
 		itemToSpawn.position = randomSpawn.position
 		var sprite = itemToSpawn.get_child(0)
-		
+		sprite._initialize_item()
 		var item_name = "Legendary " + names[int(sprite.item_type)] if sprite.isEpic else names[int(sprite.item_type)]
 		spawned_item_names.append(item_name)
 		print(item_name)
-		spawned_item_dict[itemId] = [item_name, sprite.buyValue, sprite.sellValue, sprite.item_type]
+		spawned_item_dict[itemId] = [item_name, int(sprite._get_buy()), int(sprite._get_sell()), sprite.item_type]
+		print(str(sprite.buyValue) + " , " + str(sprite.sellValue))
 		add_child(itemToSpawn)
 		itemId += 1
-	pass
+		
+	for item in spawned_item_dict:
+		itemSum += spawned_item_dict[item][1]
+	Globals.totalBuyValue = itemSum
+	Globals.spawned_item_dict = spawned_item_dict
 	print(spawned_item_dict)
+	pass

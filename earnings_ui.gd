@@ -1,0 +1,93 @@
+extends Control
+
+var spawned_item_dict = Globals.spawned_item_dict
+var itemsPerPage = 2
+var itemsDone = 0
+var current_value = Globals.moneyOwned
+var current_value_earned = 0.0
+var page = 0
+var earningSum = 0
+var counter = 0
+var remainderDone = false
+
+func _ready() -> void:
+	$"First Page/PreviousKromer".text = str(Globals.moneyOwned)
+	$"First Page/ItemAmnt".text = str(len(spawned_item_dict))
+	$"Third Page/NewKromer".text = str(Globals.moneyOwned - Globals.totalMoneySpent)
+	$"First Page/Spending".text = str(Globals.totalMoneySpent)
+	pass
+		
+func update_label(value):
+	current_value = value
+	$"First Page/PreviousKromer".text = str(round(value))
+
+func update_earning_label(value):
+	current_value_earned = value
+	$"Third Page/NewKromer".text = str(round(value))
+
+func _animate_money_loss():
+	var start_value = Globals.moneyOwned
+	var end_value = Globals.moneyOwned - Globals.totalMoneySpent
+	Globals.moneyOwned = end_value
+		# Create the tween
+	var tween = create_tween()
+	tween.tween_method(update_label, start_value, end_value, 2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await tween.finished
+	$TextureButton.disabled = false
+	
+func _on_timer_timeout() -> void:
+	_animate_money_loss()
+	pass # Replace with function body.
+
+
+func _on_texture_button_pressed() -> void:
+	if len(spawned_item_dict) == 0:
+		print("ERROR NO ITEMS")
+	else:
+		var remainderPage = len(spawned_item_dict) % 2 == 1
+		
+		if page == 0:
+			$"First Page".visible = false
+			$"Second Page".visible = true
+			var item = spawned_item_dict[counter]
+			$"Second Page/Item1"._set_vals(item[0], item[1], item[2], item[3])
+			earningSum += item[2]
+			item = spawned_item_dict[counter+1]
+			$"Second Page/Item2"._set_vals(item[0], item[1], item[2], item[3])
+			earningSum += item[2]
+			counter += 2
+			page += 1
+		elif page > 0 and page < floor(len(spawned_item_dict) / 2):
+			var item = spawned_item_dict[counter]
+			$"Second Page/Item1"._set_vals(item[0], item[1], item[2], item[3])
+			earningSum += item[2]
+			item = spawned_item_dict[counter+1]
+			$"Second Page/Item2"._set_vals(item[0], item[1], item[2], item[3])
+			earningSum += item[2]
+			counter += 2
+			page += 1
+			print(page)
+		else:
+			if remainderPage and !remainderDone:
+				var item = spawned_item_dict[counter]
+				$"Second Page/Item1"._set_vals(item[0], item[1], item[2], item[3])
+				earningSum += item[2]
+				$"Second Page/Item2".visible = false
+				remainderDone = true
+			else:
+				$"Third Page".visible = true
+				$"Second Page".visible = false
+				$"Third Page/Earning".text = str(earningSum)
+				$TextureButton.disabled = true
+				current_value_earned = Globals.moneyOwned
+				var tween = create_tween()
+				tween.tween_method(update_earning_label, Globals.moneyOwned, Globals.moneyOwned+earningSum, 2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+				await tween.finished
+				$TextureButton.disabled = false
+				
+				if Globals.moneyOwned + earningSum < 0:
+					#TODO Game Over
+					pass
+				else:
+					#TODO Start new round logic
+					pass
