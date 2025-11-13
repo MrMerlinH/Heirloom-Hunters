@@ -1,16 +1,20 @@
 extends Control
 
 var timer: float = 0.0
+@export var curve:Curve = load("res://presets/Agression.tres")
+
+var finaltext = ""
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
 
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	
-	$CurrentBid.text = str(Globals.current_bid)
+	$CurrentBid.text = str(int(Globals.current_bid))
 	
 	if Globals.bidding_active:
 		timer += delta
@@ -19,7 +23,9 @@ func _process(delta: float) -> void:
 	pass
 	
 	# Occasionally let bots bid
-	if randf() < 0.05:
+	if Globals.bidding_active and randf() < 0.05:
+		#print("bot tries to bid")
+		#print(Globals.CurrentAuctionPrice)
 		bot_make_bid()
 
 func end_auction():
@@ -27,13 +33,18 @@ func end_auction():
 	pass
 	
 func bot_make_bid():
-	var bid_increase = randf_range(10, 50) * Globals.bot_aggression
+	var bid_increase = randf_range(100, 500) * Globals.bot_aggression
 	var new_bid = Globals.current_bid + bid_increase
 	
+	var botaggro = curve.sample(clamp((Globals.current_bid/Globals.CurrentAuctionPrice), 0.0, 1.0))
+	
 	# bots won't overbid beyond a certain threshold (item value * aggression * random factor)
-	var max_willing = Globals.CurrentAuctionPrice * Globals.bot_aggression * randf_range(0.9, 1.3)
+	var max_willing = Globals.current_bid + Globals.CurrentAuctionPrice * botaggro * randf_range(0.9, 1.3)
+	
+	print(str(botaggro) + " : " + str(Globals.CurrentAuctionPrice) + " : " + str(max_willing))
 	
 	if new_bid < max_willing:
+		#print("BOT PLACED NEW BET")
 		Globals.highest_bidder = "Bot"
 		Globals.current_bid = new_bid
 	
@@ -49,4 +60,21 @@ func player_bid(amount:int):
 
 func _on_button_pressed() -> void:
 	print("OMFG WARUM PRESSED DER BUTTON NICHT")
+	pass # Replace with function body.
+
+
+func plus500_pressed() -> void:
+	if $LineEdit.text.is_valid_int():
+		$LineEdit.text = str(int($LineEdit.text) + 500)
+	else:
+		$LineEdit.text = str(500)
+	
+	pass # Replace with function body.
+
+
+func plus50_pressed() -> void:
+	if $LineEdit.text.is_valid_int():
+		$LineEdit.text = str(int($LineEdit.text) + 50)
+	else:
+		$LineEdit.text = str(50)
 	pass # Replace with function body.

@@ -32,7 +32,7 @@ func _ready() -> void:
 		
 	for item in spawned_item_dict:
 		itemSum += spawned_item_dict[item][1]
-	Globals.totalBuyValue = itemSum
+	Globals.CurrentAuctionPrice = itemSum
 	Globals.spawned_item_dict = spawned_item_dict
 	print(spawned_item_dict)
 	pass
