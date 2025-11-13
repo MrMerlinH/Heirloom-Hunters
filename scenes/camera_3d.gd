@@ -34,7 +34,7 @@ func _input(event: InputEvent) -> void:
 		targetRotationX -= event.relative.y * sens
 		targetRotationX = clamp(targetRotationX, -maxPanX, 0)
 
-	if event is InputEventMouseButton:
+	if event is InputEventMouseButton and event.button_index == 2 :
 		if event.pressed:
 			zooming = true
 			targetFOV = targetZoom

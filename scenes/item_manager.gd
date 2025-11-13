@@ -28,6 +28,7 @@ func _ready() -> void:
 		print(str(sprite.buyValue) + " , " + str(sprite.sellValue))
 		add_child(itemToSpawn)
 		itemId += 1
+	Globals.spawned_item_names = spawned_item_names
 		
 	for item in spawned_item_dict:
 		itemSum += spawned_item_dict[item][1]
