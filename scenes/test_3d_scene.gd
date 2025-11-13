@@ -5,21 +5,29 @@ signal ClosedChatbox
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#DialogueManager.show_dialogue_balloon(load("res://Dialogs/main.dialogue"), "start")
-	$AuctioneerAi.auctioneer_response.connect(openChatBoxWithText)
-	print("test")
+	
+	#DialogueManager.show_dialogue_balloon(load("res://Dialogs/CallingStuffFromDialog.dialogue"), "start")
 	
 	pass # Replace with function body.
 
 func openChatBoxWithText(text:String):
 	print(text)
-	$"../rich_citizzens_1/AnimationPlayer".play("talk in rooom")
-	DialogueManager.show_dialogue_balloon(load("res://Dialogs/test1.dialogue"), "start")
+	#DialogueManager.show_dialogue_balloon(load("res://Dialogs/test1.dialogue"), "start")
+	DialogueManager.show_dialogue_balloon(load("res://Dialogs/CallingStuffFromDialog.dialogue"), "start")
+	
+	
+func openChatBoxWithTextAndAnimation(text:String):
+	openChatBoxWithText(text)
+	$TalkAnimationPlayer.play("talk in rooom")
 
-func talkNPC():
-	$AuctioneerAi.send_text_to_ai("Today in addition to everythign else you also sell really rare unicorn meat. Tell the audiance what is being auctioned off today?")
+func talkNPC(text:String):
+	$AuctioneerAi.auctioneer_response.connect(openChatBoxWithText)
+	$AuctioneerAi.send_text_to_ai(text)
 
-
-func _on_example_balloon_visibility_changed() -> void:
-	print("#####################################################")
+func talkWithAnimation(text:String):
+	$AuctioneerAi.auctioneer_response.connect(openChatBoxWithTextAndAnimation)
+	$AuctioneerAi.send_text_to_ai(text)
+	
+func emit_and_disconnect():
+	print("Freaky chatbox closed")
 	emit_signal("ClosedChatbox")
-	pass # Replace with function body.

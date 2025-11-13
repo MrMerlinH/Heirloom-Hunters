@@ -12,6 +12,6 @@ func _process(delta: float) -> void:
 
 
 func FlyInDoorAnimationFinished(anim_name: StringName) -> void:
-	print("what the helli")
-	#$rich_citizzens_1/AnimationPlayer.play("flyIn")
+	print("CALLING talkNPC")
+	$Auctioneer.talkWithAnimation("Today in addition to everythign else you also sell really rare unicorn meat. Tell the audiance what is being auctioned off today?")
 	pass # Replace with function body.
