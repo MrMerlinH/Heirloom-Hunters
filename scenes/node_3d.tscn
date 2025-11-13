@@ -125,7 +125,7 @@ adjustment_saturation = 1.26
 
 [sub_resource type="Animation" id="Animation_t1okt"]
 resource_name = "fly_in"
-length = 10.0
+length = 6.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -133,7 +133,7 @@ tracks/0/path = NodePath("Building/Door_4_Flat2:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 6.2),
+"times": PackedFloat32Array(0, 6),
 "transitions": PackedFloat32Array(0.20306297, 0.9012553),
 "update": 0,
 "values": [Vector3(0, -3.1415925, 0), Vector3(0, -0.6702064, 0)]
