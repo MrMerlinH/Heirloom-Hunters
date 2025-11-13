@@ -19,9 +19,10 @@ var bot_aggression: = 0.5 #goofy value idk
 
 
 #TODO Change Values
-var moneyOwned: int = 10000
+var moneyOwned: int = 250
 var totalMoneySpent: int = 100
 var totalBuyValue = 0
+
 func hardcoded_animation_spamton_stop():
 	get_parent().get_node("Node3D/Auctioneer/TalkAnimationPlayer").stop()
 	#get_parent().get_node("Node3D/Auctioneer/TalkAnimationPlayer").play_backwards("flyIn")
