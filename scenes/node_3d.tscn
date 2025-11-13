@@ -1,4 +1,4 @@
-[gd_scene load_steps=89 format=3 uid="uid://b0m80ck4lvg4c"]
+[gd_scene load_steps=90 format=3 uid="uid://b0m80ck4lvg4c"]
 
 [ext_resource type="Shader" path="res://Materials/skyShader.gdshader" id="1_aj7ea"]
 [ext_resource type="PackedScene" uid="uid://x8x6vnpwdhb1" path="res://scenes/main_menu.tscn" id="1_fjhts"]
@@ -231,10 +231,27 @@ tracks/3/keys = {
 "values": [Vector3(2.4040964, -0.03553605, 1.4678109), Vector3(2.4040964, -0.03553605, 1.4678109), Vector3(1.489, 0.154, 2.403)]
 }
 
+[sub_resource type="Animation" id="Animation_txu0y"]
+resource_name = "spamtonFlyOut"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Auctioneer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1.489, 0.154, 2.403), Vector3(7.009, 0.154, 2.403)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ql6h6"]
 _data = {
 &"RESET": SubResource("Animation_fjhts"),
-&"fly_in": SubResource("Animation_t1okt")
+&"fly_in": SubResource("Animation_t1okt"),
+&"spamtonFlyOut": SubResource("Animation_txu0y")
 }
 
 [node name="Node3D" type="Node3D"]

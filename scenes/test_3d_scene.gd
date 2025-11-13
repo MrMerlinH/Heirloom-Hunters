@@ -12,8 +12,8 @@ func _ready() -> void:
 
 func openChatBoxWithText(text:String):
 	print(text)
-	#DialogueManager.show_dialogue_balloon(load("res://Dialogs/test1.dialogue"), "start")
-	DialogueManager.show_dialogue_balloon(load("res://Dialogs/CallingStuffFromDialog.dialogue"), "start")
+	DialogueManager.show_dialogue_balloon(load("res://Dialogs/test1.dialogue"), "start")
+	#DialogueManager.show_dialogue_balloon(load("res://Dialogs/CallingStuffFromDialog.dialogue"), "start")
 	
 	
 func openChatBoxWithTextAndAnimation(text:String):
