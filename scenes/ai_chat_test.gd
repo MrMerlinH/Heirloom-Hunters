@@ -27,7 +27,7 @@ func _input(event: InputEvent) -> void:
 
 func _on_nobody_who_chat_response_updated(new_token: String) -> void:
 	aiChatText += new_token
-	#aiText.text = aiChatText
+	aiText.text += new_token
 	pass # Replace with function body.
 
 func clean_ai_response(response: String) -> String:
@@ -38,7 +38,8 @@ func clean_ai_response(response: String) -> String:
 
 
 func _on_nobody_who_chat_response_finished(response: String) -> void:
-	aiText.text = clean_ai_response(response)
+	#aiText.text = clean_ai_response(response)
+	aiText.text = response
 	#aiText.text = aiChatText
 	#print(aiChatText)
 	textEdit.editable = true

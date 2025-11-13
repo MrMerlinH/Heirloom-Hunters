@@ -10,3 +10,6 @@ script = ExtResource("1_ahwgs")
 [node name="AuctioneerAi" parent="." instance=ExtResource("2_vyv7f")]
 
 [node name="ExampleBalloon" parent="." instance=ExtResource("3_vyv7f")]
+
+[connection signal="tree_exited" from="ExampleBalloon" to="ExampleBalloon" method="_on_tree_exited"]
+[connection signal="visibility_changed" from="ExampleBalloon" to="." method="_on_example_balloon_visibility_changed"]
