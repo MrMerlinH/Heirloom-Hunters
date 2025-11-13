@@ -27,7 +27,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_00uwc")
 
-[node name="Button" type="Button" parent="."]
+[node name="BidButton" type="Button" parent="."]
 texture_filter = 1
 layout_mode = 0
 offset_left = 870.0
@@ -42,7 +42,7 @@ theme_override_styles/hover = ExtResource("2_pabke")
 theme_override_styles/disabled = ExtResource("3_7asqd")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_00uwc")
 
-[node name="Button5" type="Button" parent="."]
+[node name="Button50" type="Button" parent="."]
 texture_filter = 1
 layout_mode = 0
 offset_left = 1025.09
@@ -57,7 +57,7 @@ theme_override_styles/hover = ExtResource("2_pabke")
 theme_override_styles/disabled = ExtResource("3_7asqd")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_00uwc")
 
-[node name="Button6" type="Button" parent="."]
+[node name="Button500" type="Button" parent="."]
 texture_filter = 1
 layout_mode = 0
 offset_left = 870.0
@@ -108,6 +108,31 @@ theme_override_fonts/font = ExtResource("1_7o26y")
 theme_override_font_sizes/font_size = 40
 text = "+500"
 
+[node name="BidBackground" type="Button" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 451.0
+offset_top = -13.0
+offset_right = 475.6667
+offset_bottom = 3.1666718
+scale = Vector2(6, 6)
+theme_override_fonts/font = ExtResource("1_7o26y")
+theme_override_styles/normal = ExtResource("2_pabke")
+theme_override_styles/pressed = ExtResource("3_7asqd")
+theme_override_styles/hover = ExtResource("2_pabke")
+theme_override_styles/disabled = ExtResource("3_7asqd")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_00uwc")
+
+[node name="CurrentBid" type="Label" parent="."]
+layout_mode = 0
+offset_left = 466.0
+offset_top = 3.0
+offset_right = 582.0
+offset_bottom = 70.0
+theme_override_fonts/font = ExtResource("1_7o26y")
+theme_override_font_sizes/font_size = 40
+text = "+500"
+
 [node name="Button2" type="Button" parent="."]
 texture_filter = 1
 layout_mode = 0
@@ -138,7 +163,8 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_q6fw3")
 placeholder_text = "Bid Amount"
 max_length = 10
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="Button5" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="Button6" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="BidButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button50" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button500" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="BidBackground" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Button2" to="." method="_on_button_pressed"]

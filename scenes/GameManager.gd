@@ -14,6 +14,6 @@ func _process(delta: float) -> void:
 func FlyInDoorAnimationFinished(anim_name: StringName) -> void:
 	if anim_name == "fly_in":
 		print("CALLING talkNPC")
-		$Auctioneer.talkWithAnimation("Today you are in a old house selling the remains of the previous owners, items found inside: "+ str($ItemManager.spawned_item_names) +". Write a welcome speech for the auction that mentions a two of these items and hints that there are more treasures to discover, and reminds participants that they have only 60 seconds to place their bids.")
+		$Auctioneer.talkWithAnimation("Today you are in a old house selling the remains of the previous owners, items found inside: "+ str($ItemManager.spawned_item_names) +". Write a welcome speech for the auction that mentions a two of these items and hints that there are more treasures to discover, and reminds participants that they have only 60(sixty)  seconds to place their bids.")
 	
 	pass # Replace with function body.
