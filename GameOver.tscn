@@ -1,0 +1,153 @@
+[gd_scene load_steps=9 format=3 uid="uid://bb0hawtb2ttyc"]
+
+[ext_resource type="Texture2D" uid="uid://uvlq6pkc7cdt" path="res://Assets/UI/UI_TravelBook_BookCover01a.png" id="1_3y56u"]
+[ext_resource type="Script" uid="uid://dwr1ul5bb3hjh" path="res://game_over.gd" id="1_ua7od"]
+[ext_resource type="Texture2D" uid="uid://fvubq16new1b" path="res://Assets/UI/UI_TravelBook_BookPageRight01a.png" id="2_ua7od"]
+[ext_resource type="Texture2D" uid="uid://crqop5p1at8kp" path="res://Assets/UI/UI_TravelBook_BookPageLeft01a.png" id="3_3fonj"]
+[ext_resource type="Texture2D" uid="uid://cloyrmcwmp6h1" path="res://Assets/UI/UI_TravelBook_IconArrow01a.png" id="4_758bs"]
+[ext_resource type="Texture2D" uid="uid://cemtp3o3oa0j6" path="res://Assets/UI/UI_TravelBook_Spritesheet01a.png" id="5_rr04i"]
+[ext_resource type="FontFile" uid="uid://cn5vcc8ifkojw" path="res://Assets/EagleLake-Regular.ttf" id="6_067b4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4h2f"]
+atlas = ExtResource("5_rr04i")
+region = Rect2(64, 208, 224, 32)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ua7od")
+
+[node name="Book" type="NinePatchRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 144.0
+offset_top = 96.0
+offset_right = -835.2
+offset_bottom = -444.8
+scale = Vector2(5, 5)
+texture = ExtResource("1_3y56u")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="LPage" type="NinePatchRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 576.00006
+offset_top = 127.47417
+offset_right = -497.59998
+offset_bottom = -426.143
+scale = Vector2(5, 5)
+texture = ExtResource("2_ua7od")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="RPage" type="NinePatchRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 184.0
+offset_top = 127.474205
+offset_right = -889.60004
+offset_bottom = -426.14297
+scale = Vector2(5, 5)
+texture = ExtResource("3_3fonj")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="TextureButton" type="TextureButton" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 880.0
+offset_top = 480.0
+offset_right = 952.0
+offset_bottom = 552.0
+texture_normal = ExtResource("4_758bs")
+stretch_mode = 0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 215.99998
+offset_top = 8.0
+offset_right = 455.99997
+offset_bottom = 38.0
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_w4h2f")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="Label" type="Label" parent="."]
+texture_filter = 2
+layout_mode = 0
+offset_left = 232.0
+offset_top = 16.0
+offset_right = 919.0
+offset_bottom = 95.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_067b4")
+theme_override_font_sizes/font_size = 48
+text = "TODAY'S EARNINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="First Page" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Text" type="Label" parent="First Page"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 192.0
+offset_top = 152.0
+offset_right = 576.0
+offset_bottom = 527.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_067b4")
+theme_override_font_sizes/font_size = 36
+text = "Dear Diary...
+
+I'm Broke."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text2" type="Label" parent="First Page"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 576.0
+offset_top = 152.0
+offset_right = 960.0
+offset_bottom = 527.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_067b4")
+theme_override_font_sizes/font_size = 36
+text = "My dreams to be
+hustler are over...
+
+Guess I'll go back 
+to work at the
+Sawmill."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

@@ -10,7 +10,15 @@ var earningSum = 0
 var counter = 0
 var remainderDone = false
 
+var gameOverScene = preload("res://GameOver.tscn")
+
 func _ready() -> void:
+	#if Globals.highest_bidder == "Bot":
+	if len(spawned_item_dict) == 0:
+		$TextureButton.disabled = false
+		$"First Page".visible = false
+		$Fourth.visible = true
+		$Fourth/PreviousKromer.text = str(Globals.moneyOwned)
 	$"First Page/PreviousKromer".text = str(Globals.moneyOwned)
 	$"First Page/ItemAmnt".text = str(len(spawned_item_dict))
 	$"Third Page/NewKromer".text = str(Globals.moneyOwned - Globals.totalMoneySpent)
@@ -42,7 +50,15 @@ func _on_timer_timeout() -> void:
 
 func _on_texture_button_pressed() -> void:
 	if len(spawned_item_dict) == 0:
-		print("ERROR NO ITEMS")
+		
+		#TODO No buy, go straight to new round
+		
+		if Globals.moneyOwned <= 250:
+			get_tree().change_scene_to_packed(gameOverScene)
+			#TODO Game Over. YOURE BROKE
+				
+			pass
+		
 	else:
 		var remainderPage = len(spawned_item_dict) % 2 == 1
 		
@@ -85,9 +101,10 @@ func _on_texture_button_pressed() -> void:
 				await tween.finished
 				$TextureButton.disabled = false
 				
-				if Globals.moneyOwned + earningSum < 0:
-					#TODO Game Over
+				if Globals.moneyOwned + earningSum <= 250:
+					get_tree().change_scene_to_packed(gameOverScene)
 					pass
 				else:
+					
 					#TODO Start new round logic
 					pass
