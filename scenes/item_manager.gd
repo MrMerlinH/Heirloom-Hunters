@@ -7,19 +7,24 @@ var names = ["Gilded Sword", "Gilded Axe", "Gilded Hammer", "Gilded Dagger", "Gi
 "Ebony Sword", "Ebony Axe", "Ebony Hammer", "Ebony Dagger", "Ebony Bow", "Ebony Scepter", "Ebony Scythe",  "Ebony Wand", "Ebony Gauntlet", "Ebony Shield",
 "Bone Sword", "Bone Axe", "Bone Hammer", "Bone Dagger", "Bone Bow", "Bone Scepter", "Bone Scythe",  "Bone Wand", "Bone Gauntlet", "Bone Shield"
 ]
-var spawned_items = []
+var spawned_item_names = []
+
+var spawned_item_dict = {}
 
 func _ready() -> void:
-	
+	var itemId = 0	
 	var spawnPoints:Array = get_children()
-	
 	for item in (randi() % 5) + 5:
 		var randomSpawn = spawnPoints.pop_at(randi()%len(spawnPoints))
 		var itemToSpawn = itemScene.instantiate()
 		itemToSpawn.position = randomSpawn.position
+		var sprite = itemToSpawn.get_child(0)
 		
-		var item_name = "Legendary " + names[int(itemToSpawn.get_child(0).item_type)] if itemToSpawn.get_child(0).isEpic else names[int(itemToSpawn.get_child(0).item_type)]
-		spawned_items.append(item_name)
+		var item_name = "Legendary " + names[int(sprite.item_type)] if sprite.isEpic else names[int(sprite.item_type)]
+		spawned_item_names.append(item_name)
 		print(item_name)
+		spawned_item_dict[itemId] = [item_name, sprite.buyValue, sprite.sellValue, sprite.item_type]
 		add_child(itemToSpawn)
+		itemId += 1
 	pass
+	print(spawned_item_dict)
