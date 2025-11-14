@@ -18,7 +18,7 @@ var bot_aggression: = 0.5 #goofy value idk
 
 #TODO Change Values
 var moneyOwned: int = 69420
-var totalMoneySpent: int = 100
+var totalMoneySpent: int = 0
 
 func hardcoded_animation_spamton_stop():
 	get_parent().get_node("Node3D/Auctioneer/TalkAnimationPlayer").stop()
@@ -30,6 +30,12 @@ func hardcoded_animation_spamton_fly_out():
 	bidding_active = true
 	
 func endAuction():
+	
+	if highest_bidder == "Player":
+		totalMoneySpent = int(current_bid)
+	else:
+		totalMoneySpent = 0
+	
 	print(get_parent().get_node("Node3D"))
 	var initedEndScene = endScene.instantiate()
 	get_parent().add_child(initedEndScene)

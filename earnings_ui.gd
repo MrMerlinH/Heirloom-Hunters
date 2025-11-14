@@ -108,6 +108,7 @@ func _on_texture_button_pressed() -> void:
 					
 					Globals.current_bid = 0 #highest bid
 					Globals.CurrentAuctionPrice = 0 #total value of items
+					Globals.totalMoneySpent = 0
 					
 					var initedLvl = load("res://scenes/node_3d.tscn").instantiate()
 					get_parent().add_child(initedLvl)
