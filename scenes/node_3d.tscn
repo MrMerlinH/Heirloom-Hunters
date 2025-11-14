@@ -266,7 +266,7 @@ visible = false
 [node name="MainMenu" parent="." instance=ExtResource("1_fjhts")]
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(-0.9304438, 0.027446577, 0.36540526, 0, 0.99719065, -0.07490173, -0.3664346, -0.06969184, -0.9278301, 1.6401367, 2.1645374, -5.1356506)
+transform = Transform3D(-0.9304438, 0.027446577, 0.36540523, 0, 0.9971906, -0.07490172, -0.3664346, -0.06969183, -0.92783004, 1.6401367, 2.1645374, -5.1356506)
 current = true
 script = ExtResource("79_8chjt")
 

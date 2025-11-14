@@ -14,22 +14,27 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	
-	$CurrentBid.text = str(int(Globals.current_bid))
+	$CurrentBid.text = "Highest Bid: "+str(int(Globals.current_bid))
+	
+	$CurrentBid2.text = "KROMERS: "+str(int(Globals.moneyOwned))
+	
 	
 	if Globals.bidding_active:
 		timer += delta
-	if timer >=Globals.bidding_time:
+	if timer >= Globals.bidding_time:
+		print("WHAT THE HELLY")
 		end_auction()
 	pass
 	
 	# Occasionally let bots bid
-	if Globals.bidding_active and randf() < 0.05:
+	if Globals.bidding_active and randf() < 0.005:
 		#print("bot tries to bid")
 		#print(Globals.CurrentAuctionPrice)
 		bot_make_bid()
 
 func end_auction():
 	Globals.bidding_active = false
+	Globals.endAuction()
 	pass
 	
 func bot_make_bid():
@@ -77,4 +82,12 @@ func plus50_pressed() -> void:
 		$LineEdit.text = str(int($LineEdit.text) + 50)
 	else:
 		$LineEdit.text = str(50)
+	pass # Replace with function body.
+
+
+func _on_bid_button_pressed() -> void:
+	if $LineEdit.text.is_valid_int():
+		player_bid(int($LineEdit.text))
+	else:
+		$LineEdit.text = ""
 	pass # Replace with function body.

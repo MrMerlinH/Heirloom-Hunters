@@ -105,8 +105,13 @@ func _on_texture_button_pressed() -> void:
 					get_tree().change_scene_to_packed(gameOverScene)
 					pass
 				else:
-					Globals.totalMoneySpent = 0
-					Globals.totalBuyValue = 0
+					
+					Globals.current_bid = 0 #highest bid
+					Globals.CurrentAuctionPrice = 0 #total value of items
+					
+					var initedLvl = load("res://scenes/node_3d.tscn").instantiate()
+					get_parent().add_child(initedLvl)
+					self.queue_free()
 					
 					#TODO Start new round logic
 					pass

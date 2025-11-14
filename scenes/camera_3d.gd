@@ -21,6 +21,9 @@ var targetFOV = 75.0
 var zooming: bool = false
 var mouseZoomOffset: Vector2 = Vector2.ZERO
 
+func _ready() -> void:
+	rotation = Vector3(-0.121377, -3.110885, 0.0)
+
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "fly_in":
 		canMove = true
@@ -28,13 +31,13 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 		defaultRotationX = rotation_degrees.x
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
+	if canMove and event is InputEventMouseMotion:
 		targetRotationY -= event.relative.x * sens
 		targetRotationY = clamp(targetRotationY, -maxPan, maxPan)
 		targetRotationX -= event.relative.y * sens
 		targetRotationX = clamp(targetRotationX, -maxPanX, 0)
 
-	if event is InputEventMouseButton and event.button_index == 2 :
+	if canMove and event is InputEventMouseButton and event.button_index == 2 :
 		if event.pressed:
 			zooming = true
 			targetFOV = targetZoom
