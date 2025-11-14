@@ -21,6 +21,7 @@ func openChatBoxWithTextAndAnimation(text:String):
 	$TalkAnimationPlayer.play("talk in rooom")
 
 func talkNPC(text:String):
+	#if Globals.Auctioneer_response_text == ""
 	$AuctioneerAi.auctioneer_response.connect(openChatBoxWithText)
 	$AuctioneerAi.send_text_to_ai(text)
 

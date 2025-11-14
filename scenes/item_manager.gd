@@ -1,4 +1,5 @@
 extends Node
+signal SpawnedItems
 @onready var itemScene: PackedScene = load("res://scenes/item.tscn")
 
 var names = ["Gilded Sword", "Gilded Axe", "Gilded Hammer", "Gilded Dagger", "Gilded Bow", "Gilded Scepter", "Gilded Scythe", "Gilded Wand", "Gilded Gauntlet", "Gilded Shield",
@@ -29,6 +30,7 @@ func _ready() -> void:
 		add_child(itemToSpawn)
 		itemId += 1
 	Globals.spawned_item_names = spawned_item_names
+	emit_signal("SpawnedItems")
 		
 	for item in spawned_item_dict:
 		itemSum += spawned_item_dict[item][1]

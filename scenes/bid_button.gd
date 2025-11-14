@@ -9,8 +9,6 @@ var finaltext = ""
 func _ready() -> void:
 	pass # Replace with function body.
 
-
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	
@@ -51,12 +49,19 @@ func bot_make_bid():
 	if new_bid < max_willing:
 		#print("BOT PLACED NEW BET")
 		Globals.highest_bidder = "Bot"
-		Globals.current_bid = new_bid
+		#Globals.current_bid = new_bid
+		
+		
+		var tween := create_tween()
+		tween.set_trans(Tween.TRANS_QUAD)
+		tween.set_ease(Tween.EASE_OUT)
+		tween.tween_property(Globals, "current_bid", new_bid, 1.0).from(Globals.current_bid)
 	
 func player_bid(amount:int):
 		if !Globals.bidding_active:
 			return
-		if amount > Globals.current_bid:
+		
+		if amount > Globals.current_bid and amount <= Globals.moneyOwned:
 			Globals.highest_bidder = "Player"
 			Globals.current_bid = amount
 		else:

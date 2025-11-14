@@ -9,8 +9,10 @@ var page = 0
 var earningSum = 0
 var counter = 0
 var remainderDone = false
+var lastPageVisited = false
 
 var gameOverScene = preload("res://GameOver.tscn")
+var mainScene = preload("res://scenes/node_3d.tscn")
 
 func _ready() -> void:
 	#if Globals.highest_bidder == "Bot":
@@ -49,11 +51,25 @@ func _on_timer_timeout() -> void:
 
 
 func _on_texture_button_pressed() -> void:
-	if len(spawned_item_dict) == 0:
-		
-		#TODO No buy, go straight to new round
-		
-		if Globals.moneyOwned <= 250:
+	
+	#huh wtf wann is das spawned item dict == 0???
+	#sam ich checke da jetzt einfach obs der bot gewonnen hat
+	#if len(spawned_item_dict) == 0:
+	if Globals.highest_bidder == "Bot":
+		if !Globals.moneyOwned <= 250:
+			#also check if no money if bot wins, if player wind he 
+			#TODO No buy, go straight to new round
+			Globals.current_bid = 0 #highest bid
+			Globals.CurrentAuctionPrice = 0 #total value of items
+			Globals.totalMoneySpent = 0
+					
+			var initedLvl = load("res://scenes/node_3d.tscn").instantiate()
+			get_parent().add_child(initedLvl)
+			self.queue_free()
+			#get_tree().change_scene_to_packed(mainScene)
+					
+		#if Globals.moneyOwned <= 250:
+		else:
 			get_tree().change_scene_to_packed(gameOverScene)
 			#TODO Game Over. YOURE BROKE
 				
@@ -91,20 +107,30 @@ func _on_texture_button_pressed() -> void:
 				$"Second Page/Item2".visible = false
 				remainderDone = true
 			else:
-				$"Third Page".visible = true
-				$"Second Page".visible = false
-				$"Third Page/Earning".text = str(earningSum)
-				$TextureButton.disabled = true
-				current_value_earned = Globals.moneyOwned
-				var tween = create_tween()
-				tween.tween_method(update_earning_label, Globals.moneyOwned, Globals.moneyOwned+earningSum, 2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-				await tween.finished
-				$TextureButton.disabled = false
+				if !lastPageVisited:
+					$"Third Page".visible = true
+					$"Second Page".visible = false
+					$"Third Page/Earning".text = str(earningSum)
+					$TextureButton.disabled = true
+					current_value_earned = Globals.moneyOwned
+					var tween = create_tween()
+					tween.tween_method(update_earning_label, Globals.moneyOwned, Globals.moneyOwned+earningSum, 2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+					await tween.finished
+					Globals.moneyOwned = Globals.moneyOwned+earningSum
+					$TextureButton.disabled = false
 				
-				if Globals.moneyOwned + earningSum <= 250:
+				#bro sam hab grad kein bock die letzte seite so fixen,
+				#mach hier einfach nen timer hin damit die letzte seite nit insta weg ist
+				#oder wait
+				#ich machs richtig shit damit ich den restlichen code nit lesen muss und es ehh niemand siet
+				
+				
+				
+				
+				if Globals.moneyOwned + earningSum <= 250 and lastPageVisited:
 					get_tree().change_scene_to_packed(gameOverScene)
 					pass
-				else:
+				elif lastPageVisited:
 					
 					Globals.current_bid = 0 #highest bid
 					Globals.CurrentAuctionPrice = 0 #total value of items
@@ -113,6 +139,8 @@ func _on_texture_button_pressed() -> void:
 					var initedLvl = load("res://scenes/node_3d.tscn").instantiate()
 					get_parent().add_child(initedLvl)
 					self.queue_free()
+					#get_tree().change_scene_to_packed(mainScene)
 					
 					#TODO Start new round logic
 					pass
+				lastPageVisited = true

@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://x8x6vnpwdhb1"]
+[gd_scene load_steps=10 format=3 uid="uid://x8x6vnpwdhb1"]
 
 [ext_resource type="Script" uid="uid://cdlqlgneor1sx" path="res://scenes/main_menu.gd" id="1_ekxnf"]
 [ext_resource type="Shader" uid="uid://bx8ev83vohh2m" path="res://Materials/main_menu.gdshader" id="1_l6cm7"]
 [ext_resource type="StyleBox" uid="uid://jtb4nkwlbtsl" path="res://presets/BidButtonDefault.tres" id="3_8ln24"]
 [ext_resource type="StyleBox" uid="uid://rr26px8oukyy" path="res://presets/BidButtonPressed.tres" id="4_rtw2f"]
 [ext_resource type="FontFile" uid="uid://cn5vcc8ifkojw" path="res://Assets/EagleLake-Regular.ttf" id="5_oa1go"]
+[ext_resource type="Texture2D" uid="uid://b76nlhhin0abp" path="res://Assets/UI/UI_TravelBook_IconCoin01a.png" id="6_rtw2f"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ekxnf"]
 shader = ExtResource("1_l6cm7")
@@ -16,6 +17,8 @@ shader_parameter/B = 0.0
 shader_parameter/blur_strength = 5.00000023424012
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tbmy8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oa1go"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -36,6 +39,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Button2" type="Button" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -60,10 +64,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -168.99997
+offset_left = -206.0
 offset_top = -90.99997
-offset_right = -134.09998
-offset_bottom = -71.94998
+offset_right = -165.29999
+offset_bottom = -67.69998
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(10, 10)
@@ -77,13 +81,65 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_tbmy8")
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 0
-offset_left = 432.0
-offset_top = 299.0
-offset_right = 735.0
-offset_bottom = 388.99997
+offset_left = 393.0
+offset_top = 261.0
+offset_right = 751.0
+offset_bottom = 398.0
 theme_override_fonts/font = ExtResource("5_oa1go")
 theme_override_font_sizes/font_size = 40
-text = "START GAME"
+text = "ENTER TODAYS
+AUCTION"
+horizontal_alignment = 1
+
+[node name="BidBackground2" type="Button" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 675.0
+offset_top = -13.0
+offset_right = 753.3334
+offset_bottom = -2.333333
+scale = Vector2(6, 6)
+theme_override_fonts/font = ExtResource("5_oa1go")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = ExtResource("3_8ln24")
+theme_override_styles/pressed = ExtResource("4_rtw2f")
+theme_override_styles/hover = ExtResource("3_8ln24")
+theme_override_styles/disabled = ExtResource("4_rtw2f")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_oa1go")
+disabled = true
+
+[node name="CurrentBid2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 686.0
+offset_top = 7.0
+offset_right = 1087.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("5_oa1go")
+theme_override_font_sizes/font_size = 25
+text = "CURRENT KROMERS: 6000"
+
+[node name="UiTravelBookIconCoin01a3" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1111, 28)
+scale = Vector2(3.0565336, 3.0565336)
+texture = ExtResource("6_rtw2f")
+
+[node name="CurrentBid3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 377.0
+offset_top = 397.0
+offset_right = 778.0
+offset_bottom = 439.0
+theme_override_fonts/font = ExtResource("5_oa1go")
+theme_override_font_sizes/font_size = 25
+text = "Auction Fee: 50 "
+horizontal_alignment = 1
+
+[node name="UiTravelBookIconCoin01a4" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(713.00006, 421.00006)
+scale = Vector2(3.0565336, 3.0565336)
+texture = ExtResource("6_rtw2f")
 
 [connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -182,7 +182,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_t1okt"]
 resource_name = "fly_in"
-length = 6.5
+length = 5.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -190,7 +190,7 @@ tracks/0/path = NodePath("Building/Door_4_Flat2:rotation")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 6.2),
+"times": PackedFloat32Array(0, 5.5),
 "transitions": PackedFloat32Array(0.20306297, 0.9012553),
 "update": 0,
 "values": [Vector3(0, -3.1415925, 0), Vector3(0, -0.6702064, 0)]
@@ -202,8 +202,8 @@ tracks/1/path = NodePath("Camera3D:position")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 2.3666666, 3.7666667, 5.266667),
-"transitions": PackedFloat32Array(3.4822025, 1, 3.0314324, 1),
+"times": PackedFloat32Array(0, 2.3666666, 4.0333333, 5.266667),
+"transitions": PackedFloat32Array(3.4822025, 0.49999997, 2.5, 0.37162715),
 "update": 0,
 "values": [Vector3(1.6401367, 2.1645374, -5.1356506), Vector3(0.9046469, 1.9722185, -1.4428787), Vector3(1.2915249, 1.6945689, 1.2992554), Vector3(1.5099525, 1.9228363, 1.2608566)]
 }
@@ -214,8 +214,8 @@ tracks/2/path = NodePath("Camera3D:rotation")
 tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 2.3666666, 3.7666667, 5.266667),
-"transitions": PackedFloat32Array(1, 3.8637455, 3.0314324, 2.7320814),
+"times": PackedFloat32Array(0, 2.3666666, 3.7666667, 5),
+"transitions": PackedFloat32Array(1, 0.46651655, 2.5, 2.5),
 "update": 0,
 "values": [Vector3(-0.121376954, -3.110885, 0), Vector3(-0.09956044, -3.102092, 0), Vector3(0.0052359877, -2.9373891, 0), Vector3(-0.05235988, -3.8397243, 0)]
 }
@@ -226,7 +226,7 @@ tracks/3/path = NodePath("Auctioneer:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 3.62, 6.5),
+"times": PackedFloat32Array(0, 3.62, 5.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector3(2.4040964, -0.03553605, 1.4678109), Vector3(2.4040964, -0.03553605, 1.4678109), Vector3(1.489, 0.154, 2.403)]
@@ -258,6 +258,9 @@ _data = {
 [node name="Node3D" type="Node3D"]
 script = ExtResource("1_ogwdy")
 
+[node name="Auctioneer" parent="." instance=ExtResource("80_txu0y")]
+transform = Transform3D(0.28460097, 0, 0.95864606, 0, 1, 0, -0.95864606, 0, 0.28460097, 2.4040964, -0.03553605, 1.4678109)
+
 [node name="Node3D" type="Node3D" parent="."]
 
 [node name="BidControlls" parent="." instance=ExtResource("81_n3w1x")]
@@ -266,7 +269,7 @@ visible = false
 [node name="MainMenu" parent="." instance=ExtResource("1_fjhts")]
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(-0.9304438, 0.027446577, 0.36540523, 0, 0.9971906, -0.07490172, -0.3664346, -0.06969183, -0.92783004, 1.6401367, 2.1645374, -5.1356506)
+transform = Transform3D(-0.9304438, 0.027446575, 0.36540523, 0, 0.99719054, -0.07490172, -0.3664346, -0.06969183, -0.92783, 1.6401367, 2.1645374, -5.1356506)
 current = true
 script = ExtResource("79_8chjt")
 
@@ -2399,8 +2402,6 @@ libraries = {
 &"": SubResource("AnimationLibrary_ql6h6")
 }
 
-[node name="Auctioneer" parent="." instance=ExtResource("80_txu0y")]
-transform = Transform3D(0.28460097, 0, 0.95864606, 0, 1, 0, -0.95864606, 0, 0.28460097, 2.4040964, -0.03553605, 1.4678109)
-
+[connection signal="SpawnedItems" from="ItemManager" to="." method="_on_item_manager_spawned_items"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="FlyInDoorAnimationFinished"]
 [connection signal="animation_finished" from="AnimationPlayer" to="Camera3D" method="_on_animation_player_animation_finished"]

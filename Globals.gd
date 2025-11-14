@@ -1,5 +1,5 @@
 extends Node
-var Auctioneer_response_text = "im stupid and something is not working in my code sry"
+var Auctioneer_response_text: = ""
 var spawned_item_dict = {}
 
 var spawned_item_names
@@ -17,7 +17,7 @@ var bot_aggression: = 0.5 #goofy value idk
 
 
 #TODO Change Values
-var moneyOwned: int = 69420
+var moneyOwned: int = 4200
 var totalMoneySpent: int = 0
 
 func hardcoded_animation_spamton_stop():
