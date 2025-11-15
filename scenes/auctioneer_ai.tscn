@@ -17,6 +17,6 @@ system_prompt = "You are a enthusiastic medieval auctioneer presiding over the s
 You speak as if addressing a live medieval crowd.
 Do not write Asterisk Actions.
 Do not write *.
-Write a maximum of 150 Words"
+Do not write more than 150 Words."
 
 [connection signal="response_finished" from="NobodyWhoChat" to="." method="_on_nobody_who_chat_response_finished"]
