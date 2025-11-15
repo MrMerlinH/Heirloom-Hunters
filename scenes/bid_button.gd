@@ -17,7 +17,6 @@ func _physics_process(delta: float) -> void:
 	
 	$CurrentBid2.text = "KROMERS: "+str(int(Globals.moneyOwned))
 	$ColorRect.material.set_shader_parameter("progress", timer / Globals.bidding_time)
-	print(timer / Globals.bidding_time)
 	if Globals.bidding_active:
 		timer += delta
 	if timer >= Globals.bidding_time:
@@ -26,7 +25,7 @@ func _physics_process(delta: float) -> void:
 	pass
 	
 	# Occasionally let bots bid
-	if Globals.bidding_active and randf() < 0.005:
+	if Globals.bidding_active and randf() < 0.003:
 		#print("bot tries to bid")
 		#print(Globals.CurrentAuctionPrice)
 		bot_make_bid()
