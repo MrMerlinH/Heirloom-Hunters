@@ -11,7 +11,7 @@ var spawned_item_names
 var current_bid:float = 0 #highest bid
 var CurrentAuctionPrice:int = 0 #total value of items
 var bidding_active: bool = false 
-var bidding_time: = 10.0 #time
+var bidding_time: = 60.0 #time
 var highest_bidder: = "Bot"  #Bot or Player
 var bot_aggression: = 0.5 #goofy value idk 
 

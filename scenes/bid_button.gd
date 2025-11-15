@@ -6,7 +6,8 @@ var timer: float = 0.0
 var finaltext = ""
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+func _ready() -> void: #bidding_time
+	
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -15,8 +16,8 @@ func _physics_process(delta: float) -> void:
 	$CurrentBid.text = "Highest Bid: "+str(int(Globals.current_bid))
 	
 	$CurrentBid2.text = "KROMERS: "+str(int(Globals.moneyOwned))
-	
-	
+	$ColorRect.material.set_shader_parameter("progress", timer / Globals.bidding_time)
+	print(timer / Globals.bidding_time)
 	if Globals.bidding_active:
 		timer += delta
 	if timer >= Globals.bidding_time:

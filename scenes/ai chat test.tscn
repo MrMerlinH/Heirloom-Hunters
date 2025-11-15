@@ -20,14 +20,10 @@ model_path = "res://addons/nobodywho/Qwen3-0.6B-Q8_0.gguf"
 model_node = NodePath("../NobodyWhoModel")
 sampler = SubResource("NobodyWhoSampler_shpwk")
 system_prompt = "You are a enthusiastic medieval auctioneer presiding over the sale of ancient storage rooms. 
-
 You speak as if addressing a live medieval crowd.
-
-answer should be concise and a maximum of 50 words
-
 Do not write Asterisk Actions.
-
-Today you are in a old house selling the remains of the previous owners, inside of the house are a few armor pieces, swords, torches, explosives, unknown weapons and a few unopend creates and chests that only the buyer is allowed to open."
+Do not write *.
+Write a maximum of 300 Words and dont mention word count"
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
 layout_mode = 0
