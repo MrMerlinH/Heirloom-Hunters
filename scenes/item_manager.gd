@@ -30,11 +30,12 @@ func _ready() -> void:
 		add_child(itemToSpawn)
 		itemId += 1
 	Globals.spawned_item_names = spawned_item_names
-	emit_signal("SpawnedItems")
 		
 	for item in spawned_item_dict:
 		itemSum += spawned_item_dict[item][1]
 	Globals.CurrentAuctionPrice = itemSum
 	Globals.spawned_item_dict = spawned_item_dict
 	print(spawned_item_dict)
+	
+	emit_signal("SpawnedItems")
 	pass

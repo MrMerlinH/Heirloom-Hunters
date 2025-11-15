@@ -1,5 +1,9 @@
 extends Node
 var Auctioneer_response_text: = ""
+
+#dirty fix for auctioneer text logic
+var Auctioneer_response_text_copy: = ""
+
 var spawned_item_dict = {}
 
 var spawned_item_names

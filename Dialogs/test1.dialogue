@@ -1,5 +1,5 @@
 ~ start
-Auctioneer: {{Globals.Auctioneer_response_text}}
+Auctioneer: {{Globals.Auctioneer_response_text_copy}}
 #do Globals.hardcoded_animation_spamton_stop()
 do Globals.hardcoded_animation_spamton_fly_out()
 => END

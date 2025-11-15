@@ -3,6 +3,7 @@ extends Node3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$Auctioneer.preGenerateText("Today you are in a old house selling the remains of the previous owners, items found inside are: "+ str($ItemManager.spawned_item_names) +". Write a welcome speech for the auction that mentions a two of these items and hints that there are more treasures to discover, and reminds participants that they have only 60(sixty)  seconds to place their bids.")
 	pass # Replace with function body.
 
 
@@ -14,6 +15,14 @@ func _process(delta: float) -> void:
 func FlyInDoorAnimationFinished(anim_name: StringName) -> void:
 	if anim_name == "fly_in":
 		print("CALLING talkNPC")
-		$Auctioneer.talkWithAnimation("Today you are in a old house selling the remains of the previous owners, items found inside are: "+ str($ItemManager.spawned_item_names) +". Write a welcome speech for the auction that mentions a two of these items and hints that there are more treasures to discover, and reminds participants that they have only 60(sixty)  seconds to place their bids.")
-	
+		
+		if Globals.Auctioneer_response_text == "":
+			await $Auctioneer.preGenerateText
+		
+		Globals.Auctioneer_response_text_copy = Globals.Auctioneer_response_text
+		$Auctioneer.openChatBoxWithTextAndAnimation(Globals.Auctioneer_response_text_copy)
+		Globals.Auctioneer_response_text = ""
+		#$Auctioneer.talkWithAnimation("Today you are in a old house selling the remains of the previous owners, items found inside are: "+ str($ItemManager.spawned_item_names) +". Write a welcome speech for the auction that mentions a two of these items and hints that there are more treasures to discover, and reminds participants that they have only 60(sixty)  seconds to place their bids.")
+		
+		
 	pass # Replace with function body.

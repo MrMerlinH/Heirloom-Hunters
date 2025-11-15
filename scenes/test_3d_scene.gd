@@ -1,6 +1,6 @@
 extends Node3D
 signal ClosedChatbox
-
+signal LlmTextUpdated
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -15,7 +15,6 @@ func openChatBoxWithText(text:String):
 	DialogueManager.show_dialogue_balloon(load("res://Dialogs/test1.dialogue"), "start")
 	#DialogueManager.show_dialogue_balloon(load("res://Dialogs/CallingStuffFromDialog.dialogue"), "start")
 	
-	
 func openChatBoxWithTextAndAnimation(text:String):
 	openChatBoxWithText(text)
 	$TalkAnimationPlayer.play("talk in rooom")
@@ -27,6 +26,13 @@ func talkNPC(text:String):
 
 func talkWithAnimation(text:String):
 	$AuctioneerAi.auctioneer_response.connect(openChatBoxWithTextAndAnimation)
+	$AuctioneerAi.send_text_to_ai(text)
+	
+func textUpdated():
+	emit_signal("LlmTextUpdated")
+	
+func preGenerateText(text:String):
+	$AuctioneerAi.auctioneer_response.connect(textUpdated)
 	$AuctioneerAi.send_text_to_ai(text)
 	
 func emit_and_disconnect():
