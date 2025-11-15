@@ -17,4 +17,3 @@ func clean_ai_response(response: String) -> String:
 func _on_nobody_who_chat_response_finished(response: String) -> void:
 	Globals.Auctioneer_response_text = clean_ai_response(response)
 	emit_signal("auctioneer_response", Globals.Auctioneer_response_text)
-	

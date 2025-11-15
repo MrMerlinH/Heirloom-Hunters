@@ -28,7 +28,7 @@ func talkWithAnimation(text:String):
 	$AuctioneerAi.auctioneer_response.connect(openChatBoxWithTextAndAnimation)
 	$AuctioneerAi.send_text_to_ai(text)
 	
-func textUpdated():
+func textUpdated(text:String):
 	emit_signal("LlmTextUpdated")
 	
 func preGenerateText(text:String):
