@@ -1,0 +1,69 @@
+[gd_scene load_steps=7 format=3 uid="uid://106h3f1y34aw"]
+
+[ext_resource type="Shader" uid="uid://bx8ev83vohh2m" path="res://Materials/main_menu.gdshader" id="1_82ppx"]
+[ext_resource type="StyleBox" uid="uid://jtb4nkwlbtsl" path="res://presets/BidButtonDefault.tres" id="2_pv6y1"]
+[ext_resource type="FontFile" uid="uid://cn5vcc8ifkojw" path="res://Assets/EagleLake-Regular.ttf" id="2_tnigh"]
+[ext_resource type="StyleBox" uid="uid://rr26px8oukyy" path="res://presets/BidButtonPressed.tres" id="3_0gy8g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pv6y1"]
+shader = ExtResource("1_82ppx")
+shader_parameter/blur_radius = 8
+shader_parameter/Darkness = 0.0
+shader_parameter/R = 0.0
+shader_parameter/G = 0.0
+shader_parameter/B = 0.0
+shader_parameter/blur_strength = 5.00000023424012
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7tlrl"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_pv6y1")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -381.0
+offset_top = 123.0
+offset_right = -304.90002
+offset_bottom = 139.59999
+grow_horizontal = 2
+scale = Vector2(10, 10)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = ExtResource("2_pv6y1")
+theme_override_styles/pressed = ExtResource("3_0gy8g")
+theme_override_styles/hover = ExtResource("2_pv6y1")
+theme_override_styles/disabled = ExtResource("3_0gy8g")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7tlrl")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -408.0
+offset_top = 152.0
+offset_right = 408.0
+offset_bottom = 289.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_tnigh")
+theme_override_font_sizes/font_size = 70
+text = "Heirloom Hunters"
+horizontal_alignment = 1

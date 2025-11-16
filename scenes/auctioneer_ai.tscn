@@ -8,7 +8,7 @@
 script = ExtResource("1_o4qrt")
 
 [node name="NobodyWhoModel" type="NobodyWhoModel" parent="."]
-model_path = "res://addons/nobodywho/Qwen3-0.6B-Q8_0.gguf"
+model_path = "addons/nobodywho/Qwen3-0.6B-Q8_0.gguf"
 
 [node name="NobodyWhoChat" type="NobodyWhoChat" parent="." node_paths=PackedStringArray("model_node")]
 model_node = NodePath("../NobodyWhoModel")

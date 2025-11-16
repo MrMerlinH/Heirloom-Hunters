@@ -1,9 +1,10 @@
-[gd_scene load_steps=91 format=3 uid="uid://b0m80ck4lvg4c"]
+[gd_scene load_steps=92 format=3 uid="uid://b0m80ck4lvg4c"]
 
 [ext_resource type="Shader" path="res://Materials/skyShader.gdshader" id="1_aj7ea"]
 [ext_resource type="PackedScene" uid="uid://x8x6vnpwdhb1" path="res://scenes/main_menu.tscn" id="1_fjhts"]
 [ext_resource type="Script" uid="uid://ch8pe07swybud" path="res://scenes/GameManager.gd" id="1_ogwdy"]
 [ext_resource type="PackedScene" uid="uid://b637gutwwumjn" path="res://Assets/Buildings/Wall_Plaster_Straight_Base.gltf" id="2_1enmr"]
+[ext_resource type="PackedScene" uid="uid://106h3f1y34aw" path="res://LogoScreen.tscn" id="3_8chjt"]
 [ext_resource type="PackedScene" uid="uid://b2n52ypaaptyy" path="res://Assets/Buildings/Wall_Plaster_Door_Flat.gltf" id="5_6l3rs"]
 [ext_resource type="PackedScene" uid="uid://ckg55bf6bigax" path="res://Assets/Buildings/Window_Wide_Flat1.gltf" id="5_umdqk"]
 [ext_resource type="PackedScene" uid="uid://b0c5nctam4sy4" path="res://Assets/Buildings/DoorFrame_Flat_Brick.gltf" id="6_6l3rs"]
@@ -263,13 +264,16 @@ transform = Transform3D(0.28460097, 0, 0.95864606, 0, 1, 0, -0.95864606, 0, 0.28
 
 [node name="Node3D" type="Node3D" parent="."]
 
+[node name="Control" parent="." instance=ExtResource("3_8chjt")]
+visible = false
+
 [node name="BidControlls" parent="." instance=ExtResource("81_n3w1x")]
 visible = false
 
 [node name="MainMenu" parent="." instance=ExtResource("1_fjhts")]
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(-0.9304438, 0.027446574, 0.36540508, 0, 0.9971905, -0.07490169, -0.3664346, -0.06969182, -0.9278297, 1.6401367, 2.1645374, -5.1356506)
+transform = Transform3D(-0.9304438, 0.027446574, 0.365405, 0, 0.9971905, -0.07490168, -0.3664346, -0.06969182, -0.92782944, 1.6401367, 2.1645374, -5.1356506)
 current = true
 script = ExtResource("79_8chjt")
 
