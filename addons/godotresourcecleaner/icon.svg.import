@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jk2d2xneyx4i"
-path="res://.godot/imported/T_UnevenBrick_BaseColor.png-2f0cfb2c039c7d53d8c1a571b360014e.ctex"
+uid="uid://ddonyevdj44yj"
+path="res://.godot/imported/icon.svg-e01d41d18d1454b0cbc102d17a356294.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/T_UnevenBrick_BaseColor.png"
-dest_files=["res://.godot/imported/T_UnevenBrick_BaseColor.png-2f0cfb2c039c7d53d8c1a571b360014e.ctex"]
+source_file="res://addons/godotresourcecleaner/icon.svg"
+dest_files=["res://.godot/imported/icon.svg-e01d41d18d1454b0cbc102d17a356294.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

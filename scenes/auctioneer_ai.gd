@@ -1,12 +1,13 @@
 extends Node
-@onready var aiChat = $NobodyWhoChat
+@onready var aiChat #= $NobodyWhoChat
 
 var aiChatText:String
 
 signal auctioneer_response(text:String)
 
 func send_text_to_ai(text:String):
-	aiChat.say(text)
+	#aiChat.say(text)
+	pass
 
 func clean_ai_response(response: String) -> String:
 	var regex := RegEx.new()
